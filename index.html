@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MySchool GH</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#dbeafe;color:#10233f}
+.phone{max-width:430px;margin:auto;background:#f4f9ff;min-height:100vh;padding-bottom:92px}.hide{display:none!important}
+.head{background:linear-gradient(135deg,#063b8f,#0877e8 60%,#00a6ff);color:#fff;padding:22px 18px 34px;border-radius:0 0 34px 34px}
+.head h1{margin:14px 0 3px;font-size:27px}.head p{margin:2px 0;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:center}
+.bell{background:#fff;color:#0877e8;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;position:relative;font-size:20px}
+.dot{position:absolute;top:2px;right:2px;background:#e23;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:bold}
+.wrap{padding:0 16px;margin-top:-20px}.card{background:#fff;border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #0b3b7618}
+.child{display:flex;align-items:center;gap:13px}.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#0877e8);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:bold;border:3px solid #bfe1ff;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}.small{width:44px;height:44px}.large{width:96px;height:96px;font-size:42px;margin:auto}
+.pill{background:#e0f0ff;color:#0877e8;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.blue{background:linear-gradient(135deg,#075fc4,#0096ff);color:#fff;border-radius:22px;padding:20px;margin:12px 0}
+.cols{display:flex;justify-content:space-between;text-align:center;gap:6px}.cols div{flex:1;min-width:0}
+.big{font-size:29px;font-weight:800}.blue .cols .big{font-size:21px;white-space:nowrap}
+.bar{height:9px;background:#dbeafe;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#ffc107}
+button{border:0;border-radius:14px;padding:13px;font-weight:bold;background:#eaf2ff;cursor:pointer}
+.main{width:100%;background:linear-gradient(90deg,#0877e8,#00a6ff);color:#fff;font-size:16px;margin:7px 0}
+.yellow{width:100%;background:#ffc107;color:#111;font-size:17px;padding:17px;margin:7px 0}
+.greenBtn{width:100%;background:#22b573;color:#fff;font-size:18px;padding:18px;margin:10px 0;border-radius:18px}
+.denyBtn{width:100%;background:#e11d48;color:#fff;font-size:18px;padding:18px;margin:7px 0;border-radius:18px}
+.callBtn{background:#22b573;color:#fff;flex:1}.waBtn{background:#25d366;color:#fff;flex:1}.notifyBtn{background:#eaf4ff;color:#0877e8;flex:1}
+.officeBtn{background:#0877e8;color:#fff;flex:1}.gateBtn{background:#f59e0b;color:#fff;flex:1}
+.redBtn{width:100%;background:#fff1f2;color:#e23;border:1.5px solid #fecdd3;margin:7px 0}
+.outlineBtn{width:100%;background:#fff;color:#0877e8;border:1.5px solid #bcd8f7;margin:7px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{background:#fff;border-radius:20px;padding:17px;box-shadow:0 5px 18px #0b3b7618;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf2f8;gap:8px}
+.green{color:#159947;font-weight:bold}.badge{background:#dcfce7;color:#15803d;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #cbd9ea;border-radius:14px;font-size:16px;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tabs button{padding:12px 2px;font-size:13px}
+.authTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.authTabs button{padding:14px}
+.active{background:#0877e8!important;color:#fff}.presentBtn{background:#22b573!important;color:#fff}
+.absentBtn{background:#f43f5e!important;color:#fff}.lateBtn{background:#f59e0b!important;color:#fff}
+.att button{padding:9px;border-radius:10px;background:#fff;border:1px solid #d7e3f2}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;padding:9px;border-top:1px solid #e3edf8;z-index:5}
+.nav button{flex:1;background:#fff;color:#64748b;font-size:12px}.nav .on{background:#e0f0ff;color:#0877e8}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:13px}
+.quick span{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#e0f0ff;font-size:24px}
+.upload{text-align:center;border:2px dashed #9ec9f5;border-radius:18px;padding:16px;margin:10px 0}
+.upload .avatar{width:110px;height:110px;margin:0 auto 10px;font-size:44px;border-radius:24px}
+.map{position:relative;height:300px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#cdeffd,#dcfce7 55%,#fef3c7)}
+.route{position:absolute;left:12%;top:72%;width:72%;height:6px;background:repeating-linear-gradient(90deg,#0877e8 0 12px,transparent 12px 20px);transform:rotate(-32deg);transform-origin:left}
+.place{position:absolute;background:#fff;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:bold}
+#busPin{position:absolute;font-size:42px;transform:translate(-50%,-50%);transition:all 1s}
+.live{background:#e23;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.network{display:flex;align-items:center;gap:12px;border:2px solid #e2e8f0;border-radius:16px;padding:14px;margin:9px 0}
+.netLogo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+.notif{display:flex;gap:12px;padding:14px 0;cursor:pointer}
+.notifIcon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.unread{background:#eaf4ff;border-radius:14px;padding:14px;margin:6px -6px}
+.btnRow{display:flex;gap:8px;margin-top:9px}.btnRow a,.btnRow button{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font-weight:bold}
+.error{background:#fff1f2;color:#be123c;border-radius:16px;padding:15px;margin:10px 0;text-align:center}
+.success{background:#e9f9ef;color:#15803d;border-radius:16px;padding:15px;margin:10px 0;text-align:center}
+.otp{font-size:30px;text-align:center;letter-spacing:12px;font-weight:bold}
+.alertCard{background:#fff7e5;border:2px solid #f59e0b;border-radius:22px;padding:17px;margin:12px 0;cursor:pointer}
+.visitorPhoto{width:100%;height:280px;border-radius:22px;background:linear-gradient(135deg,#fde68a,#93c5fd);display:grid;place-items:center;font-size:100px;overflow:hidden}
+.visitorPhoto img{width:100%;height:100%;object-fit:cover}
+.scoreHead,.scoreRow{display:grid;grid-template-columns:1fr 62px 62px 52px 38px;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid #edf2f8}
+.scoreHead{font-size:12px;color:#64748b;font-weight:bold}.scoreRow input{padding:10px 4px;margin:0;text-align:center;font-weight:bold}
+.totalBox{text-align:center;font-weight:800}.grade{text-align:center;background:#22b573;color:#fff;border-radius:9px;padding:5px;font-weight:bold}
+.subj{display:grid;grid-template-columns:105px 1fr 36px 34px;align-items:center;gap:8px;padding:11px 0}
+.hwPhoto{width:100%;max-height:240px;object-fit:cover;border-radius:16px}
+</style></head><body><div class="phone">
+<section id="login"><div class="head" style="text-align:center;padding-top:50px"><div style="font-size:64px">🎓</div>
+<h1>MySchool GH</h1><p>School management made easy</p></div>
+<div class="wrap"><div class="card">
+<div class="authTabs"><button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+<button id="signupTab" onclick="showAuth('signup')">Sign Up</button></div>
+<div id="loginBox"><h2>Welcome Back 👋</h2><div class="tabs">
+<button class="roleBtn active" onclick="setRole(this,'Parent')">Parent</button>
+<button class="roleBtn" onclick="setRole(this,'Teacher')">Teacher</button>
+<button class="roleBtn" onclick="setRole(this,'Admin')">Admin</button>
+<button class="roleBtn" onclick="setRole(this,'Driver')">Driver</button>
+<button class="roleBtn" onclick="setRole(this,'Super')">Super</button></div>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<p><small>Use the Firebase email/password you created. Choose Parent/Teacher/Admin above to test each view.</small></p>
+<button class="main" onclick="login()">Login</button></div>
+<div id="signupBox" class="hide"><h2>Parent Sign Up</h2>
+<input id="signupPhone" placeholder="0244 123 456"><button class="main" onclick="checkSignup()">Check Number</button>
+<div id="signupMsg"></div><div id="otpBox" class="hide">
+<input id="otpInput" class="otp" maxlength="4" placeholder="1234"><input type="password" placeholder="Password">
+<button class="greenBtn" onclick="verifyOtp()">Verify ✅</button></div></div>
+</div></div></section>
+<section id="app" class="hide"><div id="content"></div></section></div>
+<nav id="nav" class="nav hide"></nav>
+<script>
+let userRole='Parent',cur='home',busTimer=null,busStep=0,payAmount=0,signupParent=null,resultSubjectSel='Mathematics';
+const $=id=>document.getElementById(id),TOTAL=1000;
+const STUDENTS=['Ama Mensah','Kwame Boateng','Efua Asante','Yaw Darko','Akosua Frimpong'];
+const SUBJECTS=['Mathematics','English','Science','Social Studies'];
+function schoolSettings(){try{return JSON.parse(localStorage.getItem('schoolSettings'))||{name:'Bright Future School',office:'0244000000',gate:'0555000000',whatsapp:'0244000000'}}catch(e){return{name:'Bright Future School',office:'0244000000',gate:'0555000000',whatsapp:'0244000000'}}}
+function telLink(p){p=p.replace(/\s/g,'');if(p.startsWith('0'))p='+233'+p.slice(1);return p}
+function gradeOf(t){return t>=80?'A':t>=70?'B':t>=60?'C':t>=50?'D':'F'}
+function resultsData(){try{return JSON.parse(localStorage.getItem('resultsData'))||{}}catch(e){return{}}}
+function homeworkData(){try{return JSON.parse(localStorage.getItem('homeworkData'))||[{subject:'English',title:'Reading Page 20',instructions:'Read aloud',due:'Tomorrow',done:false}]}catch(e){return[]}}
+function attendanceData(){try{return JSON.parse(localStorage.getItem('attendanceData'))||{'Ama Mensah':'Present','Kwame Boateng':'Present','Efua Asante':'Present','Yaw Darko':'Absent','Akosua Frimpong':'Late'}}catch(e){return{}}}
+function schoolsData(){try{return JSON.parse(localStorage.getItem('schoolsData'))||[{name:'Bright Future School',location:'Kumasi',students:324,status:'Paid'}]}catch(e){return[]}}
+function calcScore(i){let t=(Math.min(30,+$('class'+i).value||0))+(Math.min(70,+$('exam'+i).value||0));
+$('total'+i).innerText=t;$('grade'+i).innerText=gradeOf(t)}
+function defaultScores(s){return{'Mathematics':[[27,62],[24,55],[28,65],[18,40],[25,58]],
+'English':[[26,62],[23,57],[27,64],[20,45],[24,60]],'Science':[[25,59],[22,53],[26,63],[17,38],[23,56]],
+'Social Studies':[[26,60],[24,54],[27,62],[19,42],[25,57]]}[s]}
+function teacherResultsPage(){let saved=(window.cloudResults&&window.cloudResults[resultSubjectSel]&&window.cloudResults[resultSubjectSel].scores)||resultsData()[resultSubjectSel]||{},defs=defaultScores(resultSubjectSel);
+let status=window.cloudResults&&window.cloudResults[resultSubjectSel]?window.cloudResults[resultSubjectSel].status:'not saved';
+return head('Enter Results','Class 4B')+`<div class="wrap"><div class="card">
+<select onchange="resultSubjectSel=this.value;page('results')">
+${SUBJECTS.map(s=>`<option ${s==resultSubjectSel?'selected':''}>${s}</option>`).join('')}</select>
+<select><option>Term 2</option><option>Term 1</option></select>
+<p>Status: <b>${status}</b></p>
+<div class="scoreHead"><span>Student</span><span>Class /30</span><span>Exam /70</span><span>Total</span><span>Grade</span></div>
+${STUDENTS.map((name,i)=>{let v=saved[name]||defs[i],t=v[0]+v[1];
+return `<div class="scoreRow"><b>${name}</b><input id="class${i}" type="number" value="${v[0]}" oninput="calcScore(${i})">
+<input id="exam${i}" type="number" value="${v[1]}" oninput="calcScore(${i})">
+<span class="totalBox" id="total${i}">${t}</span><span class="grade" id="grade${i}">${gradeOf(t)}</span></div>`}).join('')}
+<button class="main" onclick="publishResults(false)">💾 Save Draft</button>
+<button class="greenBtn" onclick="publishResults(true)">📩 Publish to Parents</button></div></div>`}
+async function publishResults(pub){let scores={};
+STUDENTS.forEach((n,i)=>scores[n]=[Math.min(30,+$('class'+i).value||0),Math.min(70,+$('exam'+i).value||0)]);
+try{await window.fbSaveSubject(resultSubjectSel,scores,pub?'published':'draft');
+alert(pub?'✅ Published to Parents':'💾 Draft saved in Firebase');page('results')}
+catch(e){alert('Save failed: '+e.message)}}
+function parentResultsPage(){let cloud=window.cloudResults||{};
+let subjects=SUBJECTS.filter(s=>cloud[s]&&cloud[s].status=='published'&&cloud[s].scores['Ama Mensah'])
+.map(s=>{let v=cloud[s].scores['Ama Mensah'];return[s,v[0]+v[1]]});
+if(!subjects.length)return head('Results','Term 2')+`<div class="wrap">${child()}
+<div class="card" style="text-align:center"><div style="font-size:50px">📊</div>
+<h3>Results not published yet</h3><p>Teacher is still preparing them.</p></div></div>`;
+let avg=Math.round(subjects.reduce((a,s)=>a+s[1],0)/subjects.length);
+return head('Results','Term 2')+`<div class="wrap">${child()}
+<div class="blue"><div class="cols"><div><div class="big">${avg}%</div>Average</div>
+<div><div class="big">3rd</div>Position</div><div><div class="big">${gradeOf(avg)}</div>Grade</div></div></div>
+<div class="card">${subjects.map(s=>`<div class="subj"><b>${s[0]}</b>
+<div class="bar"><i style="width:${s[1]}%;background:#0877e8"></i></div><b>${s[1]}</b><span class="grade">${gradeOf(s[1])}</span></div>`).join('')}</div></div>`}
+function teacherHomeworkPage(){return head('Give Homework','Class 4B')+`<div class="wrap"><div class="card">
+<select id="hwSubject">${SUBJECTS.map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="hwTitle" value="Page 45, Questions 1-5">
+<textarea id="hwInstructions">Complete in exercise book. Show working.</textarea>
+<select id="hwDue"><option>Tomorrow</option><option>Friday</option></select>
+${uploadBox('Upload Homework Photo','homeworkPhoto','📚')}
+<button class="greenBtn" onclick="sendHomework()">📩 Send to Parents</button></div></div>`}
+function sendHomework(){let list=homeworkData();
+list.unshift({subject:$('hwSubject').value,title:$('hwTitle').value,instructions:$('hwInstructions').value,due:$('hwDue').value,done:false});
+localStorage.setItem('homeworkData',JSON.stringify(list));alert('✅ Sent');page('more')}
+function markHomework(i){let list=homeworkData();list[i].done=!list[i].done;
+localStorage.setItem('homeworkData',JSON.stringify(list));page('homework')}
+function parentHomeworkPage(){let list=homeworkData(),photo=localStorage.getItem('homeworkPhoto');
+return head('Homework','Class 4B')+`<div class="wrap">${child()}
+${list.map((h,i)=>`<div class="card"><span class="pill">${h.subject}</span> <span class="badge">Due ${h.due}</span>
+<h3>${h.title}</h3><p>${h.instructions}</p>${i==0&&photo?`<img class="hwPhoto" src="${photo}">`:''}
+<button class="${h.done?'main':'greenBtn'}" onclick="markHomework(${i})">${h.done?'✅ Done':'Mark Done ✅'}</button></div>`).join('')}</div>`}
+function saveAttendance(){let data={};
+document.querySelectorAll('.attRow').forEach(r=>{let s=r.querySelector('.presentBtn,.absentBtn,.lateBtn');
+data[r.dataset.name]=s?s.dataset.s:'Present'});
+localStorage.setItem('attendanceData',JSON.stringify(data));alert('✅ Attendance saved');page('home')}
+function saveSettings(){localStorage.setItem('schoolSettings',JSON.stringify({name:$('schoolName').value,office:$('officePhone').value,gate:$('gatePhone').value,whatsapp:$('schoolWhatsapp').value}));alert('Saved ✅');page('settings')}
+function settingsPage(){let s=schoolSettings();
+return head('School Settings','Admin')+`<div class="wrap"><div class="card">
+${uploadBox('Upload Logo','schoolLogo','🏫')}<input id="schoolName" value="${s.name}">
+<label>Office</label><input id="officePhone" value="${s.office}">
+<label>Gate</label><input id="gatePhone" value="${s.gate}">
+<label>WhatsApp</label><input id="schoolWhatsapp" value="${s.whatsapp}">
+<button class="main" onclick="saveSettings()">Save ✅</button></div></div>`}
+function registeredParents(){try{return JSON.parse(localStorage.getItem('registeredParents'))||[{phone:'0244123456',parent:'Mrs. Efua Mensah',child:'Ama Mensah'}]}catch(e){return[]}}
+function normalizePhone(p){p=p.replace(/\s/g,'');if(p.startsWith('+233'))p='0'+p.slice(4);return p}
+function showAuth(t){$('loginBox').classList.toggle('hide',t!='login');$('signupBox').classList.toggle('hide',t!='signup');
+$('loginTab').classList.toggle('active',t=='login');$('signupTab').classList.toggle('active',t=='signup')}
+function checkSignup(){signupParent=registeredParents().find(p=>normalizePhone(p.phone)==normalizePhone($('signupPhone').value));
+if(!signupParent){$('signupMsg').innerHTML=`<div class="error">🚫 Not registered. Call ${schoolSettings().office}</div>`;return}
+$('signupMsg').innerHTML=`<div class="success">✅ ${signupParent.parent}</div>`;$('otpBox').classList.remove('hide')}
+function verifyOtp(){if($('otpInput').value!='1234'){alert('Wrong OTP');return}alert('Parent signup coming next. Use Login tab with Firebase email for now.');showAuth('login')}
+function pickupData(){try{return JSON.parse(localStorage.getItem('pickupRequest'))||{name:'Uncle Kojo',child:'Ama Mensah',status:'Waiting'}}catch(e){return{name:'Uncle Kojo',child:'Ama Mensah',status:'Waiting'}}}
+function sendPickup(){localStorage.setItem('pickupRequest',JSON.stringify({name:$('visitorName').value,child:$('pickupChild').value,status:'Waiting'}));alert('📸 Sent');page('gate')}
+function decidePickup(d){let data=pickupData();data.status=d;localStorage.setItem('pickupRequest',JSON.stringify(data));alert(d);page('home')}
+function pickupPage(){let d=pickupData(),s=schoolSettings(),photo=localStorage.getItem('visitorPhoto');
+return head('⚠️ Pickup Request',s.name)+`<div class="wrap"><div class="alertCard"><h2 style="text-align:center">Do you know this person?</h2>
+<div class="visitorPhoto">${photo?`<img src="${photo}">`:'👨🏾'}</div>
+<div class="row"><span>Name</span><b>${d.name}</b></div><div class="row"><span>Picking</span><b>${d.child}</b></div>
+<button class="greenBtn" onclick="decidePickup('Allowed')">✅ ALLOW</button>
+<button class="denyBtn" onclick="decidePickup('Denied')">🚫 DENY</button>
+<div class="btnRow"><a class="officeBtn" href="tel:${telLink(s.office)}">📞 Office</a>
+<a class="gateBtn" href="tel:${telLink(s.gate)}">🛡️ Gate</a></div></div></div>`}
+function gatePage(){let d=pickupData();
+return head('📸 Gate Pickup','Teacher')+`<div class="wrap"><div class="card">
+${uploadBox('Take Visitor Photo','visitorPhoto','👨🏾')}
+<select id="pickupChild">${STUDENTS.map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="visitorName" value="Uncle Kojo">
+<button class="yellow" onclick="sendPickup()">📩 Send to Parent</button></div>
+<div class="card"><div class="row"><span>${d.name} for ${d.child}</span><b>${d.status}</b></div></div></div>`}
+function getPaid(){return +localStorage.getItem('paidAmount')||550}
+function defaultPayments(){return[{amt:350,net:'MTN MoMo',ref:'TXN882910'},{amt:150,net:'MTN MoMo',ref:'TXN882455'},{amt:50,net:'MTN MoMo',ref:'TXN771209'}]}
+function payments(){try{return JSON.parse(localStorage.getItem('payments'))||defaultPayments()}catch(e){return defaultPayments()}}
+function owed(){return Math.max(0,TOTAL-getPaid())}
+function resetDemoFees(){localStorage.setItem('paidAmount',550);
+localStorage.setItem('payments',JSON.stringify(defaultPayments()));
+alert('🔄 Demo fees reset\nPaid GH₵550 • Owed GH₵450');page('fees')}
+function setRole(b,r){userRole=r;document.querySelectorAll('.roleBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+async function login(){try{
+await window.fbLogin($('loginEmail').value.trim(),$('loginPassword').value);
+await window.fbLoadResults();
+$('login').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');page('home')}
+catch(e){alert('Login failed: '+e.message)}}
+function previewPhoto(i,k){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{localStorage.setItem(k,e.target.result);$('photoPreview').innerHTML=`<img src="${e.target.result}">`};r.readAsDataURL(f)}
+function uploadBox(l,k,e){let s=localStorage.getItem(k);return `<div class="upload"><div class="avatar" id="photoPreview">${s?`<img src="${s}">`:e}</div>
+<label class="main" style="display:block;padding:13px;border-radius:14px">📷 ${l}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(this,'${k}')"></label></div>`}
+function profileInfo(){return{Parent:['Mrs. Efua Mensah','👩🏾'],Teacher:['Mr. Ofori','👨🏾‍🏫'],Admin:['Mrs. Grace Boateng','👩🏾‍💼'],Driver:['Mr. Kwame Asante','👨🏾'],Super:['Super Admin','👑']}[userRole]}
+function head(t,s){return `<div class="head"><div class="top"><div><b>🛡️ MySchool GH</b><br><small>${userRole}</small></div>
+<div style="display:flex;gap:8px"><div class="bell" onclick="page('notifications')">🔔<span class="dot">3</span></div>
+<div class="bell" onclick="page('profile')">${profileInfo()[1]}</div></div></div><h1>${t}</h1><p>${s}</p></div>`}
+function notificationsPage(){return head('Notifications','Alerts')+`<div class="wrap"><div class="card">
+<div class="notif unread" onclick="page('homework')"><div class="notifIcon" style="background:#fff7e5">📚</div><b>Homework</b></div>
+<div class="notif unread" onclick="page('results')"><div class="notifIcon" style="background:#eaf4ff">📊</div><b>Results</b></div></div></div>`}
+function profilePage(){let info=profileInfo(),photo=localStorage.getItem('profilePhoto');
+return head('My Profile',userRole)+`<div class="wrap"><div class="card" style="text-align:center">
+<div class="avatar large">${photo?`<img src="${photo}">`:info[1]}</div><h2>${info[0]}</h2></div>
+${uploadBox('Upload Photo','profilePhoto',info[1])}
+<button class="redBtn" onclick="location.reload()">🚪 Logout</button></div>`}
+function child(){let p=localStorage.getItem('studentPhoto');return `<div class="card child"><div class="avatar">${p?`<img src="${p}">`:'AM'}</div>
+<div><b>Ama Mensah</b> <span class="pill">Class 4B</span><br><small>🚌 Bus 2</small></div></div>`}
+function nav(){let items=userRole=='Super'?[['home','📋','Dashboard'],['more','👥','Schools'],['fees','👛','Payments'],['settings','⚙️','Settings']]
+:userRole=='Driver'?[['home','🚌','Trip'],['bus','📍','Map'],['arrived','🏁','At Stop'],['more','👥','Students']]
+:userRole=='Teacher'?[['home','📋','Attendance'],['gate','📸','Gate'],['results','📊','Results'],['more','📚','Homework']]
+:userRole=='Admin'?[['home','📋','Dashboard'],['monitor','👀','Pickups'],['fees','💰','Fees'],['settings','⚙️','Settings']]
+:[['home','🏠','Home'],['homework','📚','Homework'],['results','📊','Results'],['bus','🚌','Bus']];
+$('nav').innerHTML=items.map(i=>`<button class="${cur==i[0]?'on':''}" onclick="page('${i[0]}')">${i[1]}<br>${i[2]}</button>`).join('')}
+function mark(b,s){b.parentElement.querySelectorAll('button').forEach(x=>x.className='');b.className=s.toLowerCase()+'Btn'}
+function feesPage(){return head('Fees','Term 2')+`<div class="wrap">${child()}
+<div class="blue"><div class="cols">
+<div><div class="big">GH₵${TOTAL}</div>Total</div>
+<div><div class="big">GH₵${getPaid()}</div>Paid</div>
+<div><div class="big">GH₵${owed()}</div>Owed</div></div>
+<div class="bar"><i style="width:${getPaid()/TOTAL*100}%"></i></div></div>
+<div class="card"><h3>Payment History</h3>
+${payments().map(p=>`<div class="row"><span><b>${p.net}</b><br><small>${p.ref}</small></span><span class="green">GH₵${p.amt} ✓</span></div>`).join('')}</div>
+${owed()>0?`<button class="yellow" onclick="page('pay')">MoMo Pay GH₵${owed()}</button>`:'<div class="card"><b class="green">🎉 Paid in Full</b></div>'}
+<button class="outlineBtn" onclick="resetDemoFees()">🔄 Reset Demo Fees</button></div>`}
+function startPay(){payAmount=+$('amt').value;
+if(payAmount<=0||payAmount>owed()){alert('Enter up to GH₵'+owed());return}
+$('pinBox').classList.remove('hide');$('pinTitle').innerText='Approve GH₵'+payAmount}
+function confirmPay(){if($('pin').value.length<4){alert('Enter PIN');return}
+let list=payments();list.unshift({amt:payAmount,net:'MTN MoMo',ref:'TXN'+Math.floor(100000+Math.random()*900000)});
+localStorage.setItem('payments',JSON.stringify(list));
+localStorage.setItem('paidAmount',getPaid()+payAmount);
+alert('✅ GH₵'+payAmount+' paid. Owed GH₵'+owed());page('fees')}
+function payPage(){return head('Pay Fees','MoMo')+`<div class="wrap"><div class="blue"><div class="big">GH₵${owed()} Owed</div></div>
+<div class="card"><div class="network"><div class="netLogo" style="background:#ffc107">MTN</div><b>MTN MoMo</b></div>
+<label>Amount</label><input id="amt" type="number" value="${owed()}">
+<button class="yellow" onclick="startPay()">Pay</button></div>
+<div class="card hide" id="pinBox"><h3 id="pinTitle">PIN</h3>
+<input id="pin" type="password" maxlength="4" placeholder="PIN">
+<button class="greenBtn" onclick="confirmPay()">Approve ✅</button></div></div>`}
+function busPage(mode){return head('Live Bus','Bus 2')+`<div class="wrap"><div class="blue"><span class="live">● LIVE</span>
+<div class="big" id="eta">12 mins</div></div><div class="map"><div class="route"></div>
+<span class="place" style="left:6%;top:78%">🏫 School</span><span class="place" style="left:72%;top:16%">🏠 KNUST</span>
+<div id="busPin" style="left:58%;top:42%">🚌</div></div>
+<div class="card"><b>Mr. Kwame Asante</b><div class="btnRow">
+<a class="callBtn" href="tel:+233244123456">📞 Call Driver</a>
+<a class="waBtn" href="https://wa.me/233244123456" target="_blank">💬 WhatsApp</a></div></div>
+${mode=='driver'?`<button class="greenBtn" onclick="page('arrived')">📍 Arrived</button>`:''}</div>`}
+function startBus(){busStep=0;let pts=[[58,42,12],[64,36,10],[70,31,8]];
+busTimer=setInterval(()=>{let b=$('busPin');if(!b){clearInterval(busTimer);return}busStep=(busStep+1)%3;
+b.style.left=pts[busStep][0]+'%';b.style.top=pts[busStep][1]+'%';$('eta').innerText=pts[busStep][2]+' mins'},2500)}
+function driverStudentsPage(){let kids=[['Ama Mensah','KNUST Gate','+233244123456'],['Kwame Boateng','KNUST Gate','+233501234567'],['Efua Asante','Ejisu','+233551234567']];
+return head('Bus 2 Students','28')+`<div class="wrap"><div class="card">
+${kids.map(k=>`<div class="row"><div class="avatar small">${k[0][0]}</div>
+<div style="flex:1"><b>${k[0]}</b><br><small>${k[1]}</small></div>
+<a href="tel:${k[2]}" style="text-decoration:none;font-size:24px">📞</a></div>`).join('')}</div></div>`}
+function saveParent(){let list=registeredParents();
+list.push({phone:normalizePhone($('parentPhone').value),parent:$('parentName').value,child:$('childName').value});
+localStorage.setItem('registeredParents',JSON.stringify(list));alert('Added ✅');page('home')}
+function addSchool(){let list=schoolsData();if(!$('newSchoolName').value){alert('Enter name');return}
+list.unshift({name:$('newSchoolName').value,location:$('newSchoolLocation').value,students:+$('newSchoolStudents').value||0,status:'Pending'});
+localStorage.setItem('schoolsData',JSON.stringify(list));alert('🏫 Added ✅');page('more')}
+function page(p){cur=p;nav();window.scrollTo(0,0);clearInterval(busTimer);let c=$('content');
+if(p=='notifications'){c.innerHTML=notificationsPage();return}
+if(p=='profile'){c.innerHTML=profilePage();return}
+if(p=='settings'){c.innerHTML=settingsPage();return}
+if(p=='pickup'){c.innerHTML=pickupPage();return}
+if(p=='gate'){c.innerHTML=gatePage();return}
+if(p=='homework'){c.innerHTML=parentHomeworkPage();return}
+if(p=='monitor'){let d=pickupData();c.innerHTML=head('Pickup Monitor','Admin')+`<div class="wrap"><div class="card"><div class="row"><span>${d.name} for ${d.child}</span><b>${d.status}</b></div></div></div>`;return}
+if(p=='arrived'){c.innerHTML=head('Arrived','KNUST Gate')+`<div class="wrap"><div class="card"><b>Ama Mensah</b><div class="btnRow"><a class="callBtn" href="tel:+233244123456">📞 Call Parent</a><button class="notifyBtn" onclick="alert('🔔 Notified')">Notify</button></div></div></div>`;return}
+if(p=='bus'){c.innerHTML=busPage(userRole=='Driver'?'driver':'parent');startBus();return}
+if(p=='pay'){c.innerHTML=payPage();return}
+if(userRole=='Driver'){if(p=='more'){c.innerHTML=driverStudentsPage();return}
+c.innerHTML=head('Bus 2 Trip','Ejisu')+`<div class="wrap"><div class="blue"><div class="big">28 Students</div></div>
+<button class="greenBtn" onclick="page('bus')">✅ ALL BOARDED</button>
+<button class="main" onclick="page('more')">👥 Students</button></div>`;return}
+if(userRole=='Super'){
+if(p=='add'){c.innerHTML=head('Add School','')+`<div class="wrap"><div class="card">
+${uploadBox('Upload Logo','schoolLogo','🏫')}<input id="newSchoolName" placeholder="School Name">
+<input id="newSchoolLocation" placeholder="Location"><input id="newSchoolStudents" type="number" placeholder="Students">
+<button class="main" onclick="addSchool()">Add School ✅</button></div></div>`;return}
+if(p=='more'||p=='fees'){let list=schoolsData();
+c.innerHTML=head('Schools',list.length+'')+`<div class="wrap"><div class="card">
+${list.map(s=>`<div class="row"><span><b>${s.name}</b><br><small>${s.location} • ${s.students}</small></span><span class="badge">${s.status}</span></div>`).join('')}</div>
+<button class="main" onclick="page('add')">➕ Add School</button></div>`;return}
+let list=schoolsData();c.innerHTML=head('Super Admin','')+`<div class="wrap"><div class="grid">
+<div class="stat" onclick="page('more')"><div class="big">${list.length}</div>Schools</div>
+<div class="stat"><div class="big">${list.reduce((a,s)=>a+s.students,0)}</div>Students</div></div>
+<button class="main" onclick="page('add')">➕ Add School</button></div>`;return}
+if(userRole=='Admin'){
+if(p=='add'){c.innerHTML=head('Add Parent','')+`<div class="wrap"><div class="card">
+<input id="childName" value="Ama Mensah"><input id="parentName" value="Mrs. Efua Mensah">
+<input id="parentPhone" value="0244123456"><button class="main" onclick="saveParent()">Save</button></div></div>`;return}
+if(p=='fees'){c.innerHTML=head('Fees','Admin')+`<div class="wrap"><div class="blue"><div class="big">GH₵86,500</div></div></div>`;return}
+let d=pickupData();c.innerHTML=head('Admin Dashboard',schoolSettings().name)+`<div class="wrap"><div class="grid">
+<div class="stat"><div class="big">324</div>Students</div><div class="stat"><div class="big">18</div>Teachers</div></div>
+<div class="alertCard" onclick="page('monitor')"><b>👀 Pickup Monitor</b><br><small>${d.name} • ${d.status}</small></div>
+<button class="main" onclick="page('add')">Add Parent</button>
+<button class="main" onclick="page('settings')">⚙️ Settings</button></div>`;return}
+if(userRole=='Teacher'){
+if(p=='results'){c.innerHTML=teacherResultsPage();return}
+if(p=='more'){c.innerHTML=teacherHomeworkPage();return}
+let d=pickupData(),att=attendanceData();
+c.innerHTML=head('Class 4B','Mr. Ofori')+`<div class="wrap">
+<div class="alertCard" onclick="page('gate')"><b>📸 Gate Pickup</b><br><small>${d.name} • ${d.status}</small></div>
+<div class="grid"><div class="stat" onclick="page('results')"><div class="big">📊</div>Results</div>
+<div class="stat" onclick="page('more')"><div class="big">📚</div>Homework</div></div>
+<div class="card"><h3>Attendance</h3>
+${STUDENTS.map(name=>`<div class="row attRow" data-name="${name}"><b>${name}</b><div class="att">
+${['Present','Absent','Late'].map(x=>`<button data-s="${x}" class="${att[name]==x?x.toLowerCase()+'Btn':''}" onclick="mark(this,'${x}')">${x}</button>`).join(' ')}</div></div>`).join('')}</div>
+<button class="main" onclick="saveAttendance()">Save Attendance ✅</button></div>`;return}
+if(p=='fees'){c.innerHTML=feesPage();return}
+if(p=='results'){c.innerHTML=parentResultsPage();return}
+let d=pickupData(),hw=homeworkData()[0];
+c.innerHTML=head('','')+`<div class="wrap"><p><b>Good morning, 👋 Mrs. Efua Mensah</b></p>${child()}
+<div class="alertCard" onclick="page('pickup')"><b>⚠️ Pickup Request</b><br><small>${d.name} wants to pick ${d.child}</small></div>
+<div class="card" onclick="page('homework')"><b>📚 Homework</b><br><small>${hw.subject}: ${hw.title}</small></div>
+<div class="blue"><small>Fees Owed</small><div class="row" style="border:0"><span class="big">GH₵${owed()}</span>
+<button class="yellow" style="width:auto" onclick="page('fees')">Fees</button></div></div>
+<div class="quick"><div onclick="page('homework')"><span>📚</span>Homework</div>
+<div onclick="page('results')"><span>📊</span>Results</div><div onclick="page('bus')"><span>🚌</span>Bus</div>
+<div onclick="page('fees')"><span>🧾</span>Fees</div></div></div>`;
+}
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAUW_rh8i0ooozMA0r3ytT3OOLcxq4TKGk",authDomain:"my-school-gh.firebaseapp.com",projectId:"my-school-gh",storageBucket:"my-school-gh.firebasestorage.app",messagingSenderId:"55882318848",appId:"1:55882318848:web:4a547059980b98ac1544e5"});
+const auth=getAuth(app),db=getFirestore(app);
+window.cloudResults={};
+window.fbLogin=(email,password)=>signInWithEmailAndPassword(auth,email,password);
+window.fbLoadResults=async()=>{
+let snap=await getDoc(doc(db,'results','Class4B_Term2'));
+window.cloudResults=snap.exists()?(snap.data().subjects||{}):{};
+};
+window.fbSaveSubject=async(subject,scores,status)=>{
+window.cloudResults[subject]={scores,status};
+await setDoc(doc(db,'results','Class4B_Term2'),{class:'Class 4B',term:'Term 2',subjects:window.cloudResults,updatedAt:serverTimestamp()},{merge:true});
+};
+</script></body></html>
