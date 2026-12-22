@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MySchool GH</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eaf2ff;color:#123}
+.phone{max-width:430px;margin:auto;background:#fff;min-height:100vh;padding:20px 18px 90px}
+.logo{text-align:center;color:#0877e8;font-size:34px;font-weight:bold;margin:25px 0}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}
+button{border:0;border-radius:14px;padding:14px;background:#eaf2ff;font-weight:bold;cursor:pointer}
+.active{background:#0877e8!important;color:#fff}
+input{width:100%;padding:15px;margin:10px 0;border:1px solid #cbd9ea;border-radius:14px;font-size:16px}
+.main{width:100%;background:#0877e8;color:#fff;font-size:17px;margin-top:10px}
+.card{background:#f2f7ff;border-radius:18px;padding:16px;margin:12px 0}
+.big{font-size:28px;font-weight:bold;color:#0877e8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hide{display:none}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px}
+.nav button{flex:1;background:#fff}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e3ebf5}
+.green{color:#159947;font-weight:bold}.red{color:#e23}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<section id="login">
+<div class="logo">🎓 MySchool GH</div>
+<h2>Welcome Back</h2>
+<div class="tabs">
+<button class="role active" onclick="role(this,'Parent')">Parent</button>
+<button class="role" onclick="role(this,'Teacher')">Teacher</button>
+<button class="role" onclick="role(this,'Admin')">Admin</button>
+<button class="role" onclick="role(this,'Super')">Super</button>
+</div>
+<input placeholder="🇬🇭 +233 Phone Number">
+<input type="password" placeholder="Password">
+<button class="main" onclick="login()">Login</button>
+<p style="text-align:center">Forgot Password? | Login with OTP</p>
+</section>
+
+<section id="app" class="hide">
+<h2 id="title">Parent Dashboard</h2>
+<div id="content"></div>
+</section>
+
+</div>
+
+<nav id="nav" class="nav hide">
+<button onclick="page('home')">🏠<br>Home</button>
+<button onclick="page('fees')">💰<br>Fees</button>
+<button onclick="page('results')">📊<br>Results</button>
+<button onclick="page('more')">☰<br>More</button>
+</nav>
+
+<script>
+let userRole='Parent';
+function role(btn,r){
+ userRole=r;
+ document.querySelectorAll('.role').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+function login(){
+ document.getElementById('login').classList.add('hide');
+ document.getElementById('app').classList.remove('hide');
+ document.getElementById('nav').classList.remove('hide');
+ page('home');
+}
+function page(p){
+ let t=document.getElementById('title'),c=document.getElementById('content');
+ if(userRole=='Super'){
+  t.innerText='👑 Super Admin';
+  c.innerHTML=`<div class="grid">
+  <div class="card">Total Schools<div class="big">12</div></div>
+  <div class="card">Students<div class="big">3,840</div></div>
+  <div class="card">Earned<div class="big">GH₵19,200</div></div>
+  <div class="card">Pending<div class="big">3</div></div></div>
+  <div class="card"><div class="row"><span>Bright Future Academy</span><span class="green">Paid</span></div>
+  <div class="row"><span>Little Angels</span><span class="red">Pending</span></div></div>
+  <button class="main" onclick="alert('School Activated ✅')">Activate School</button>
+  <button class="main">+ Add New School</button>`;
+  return;
+ }
+ if(userRole=='Admin'){
+  t.innerText='🏫 School Admin';
+  c.innerHTML=`<div class="grid">
+  <div class="card">Students<div class="big">324</div></div>
+  <div class="card">Teachers<div class="big">18</div></div>
+  <div class="card">Fees Collected<div class="big">GH₵86,500</div></div>
+  <div class="card">Outstanding<div class="big">GH₵23,400</div></div></div>
+  <button class="main">Send Announcement</button>
+  <button class="main">Add Student</button>
+  <button class="main">View Defaulters</button>`;
+  return;
+ }
+ if(userRole=='Teacher'){
+  t.innerText='👩🏾‍🏫 Class 4B Attendance';
+  c.innerHTML=['Ama Mensah','Kwame Boateng','Efua Asante','Yaw Darko'].map(n=>
+  `<div class="card"><b>${n}</b><br><br>
+  <button class="active" onclick="this.parentElement.style.opacity=.6">Present</button>
+  <button onclick="alert('${n} Absent')">Absent</button>
+  <button>Late</button></div>`).join('')+
+  `<button class="main" onclick="alert('Attendance Saved ✅ Parents notified')">Save Attendance</button>`;
+  return;
+ }
+ if(p=='fees'){
+  t.innerText='💰 Fees';
+  c.innerHTML=`<div class="card">Term 2 Fees<div class="big">GH₵1,000</div>
+  Paid GH₵550<br>Balance <b>GH₵450</b></div>
+  <div class="card"><div class="row"><span>Tuition</span><b>GH₵600</b></div>
+  <div class="row"><span>Feeding</span><b>GH₵250</b></div>
+  <div class="row"><span>Transport</span><b>GH₵150</b></div></div>
+  <button class="main" onclick="alert('Pay GH₵450 with MTN MoMo')">Pay Balance with MoMo</button>`;
+ }else if(p=='results'){
+  t.innerText='📊 Results';
+  c.innerHTML=`<div class="card">Average<div class="big">85%</div>Position: 3rd</div>
+  <div class="card">
+  <div class="row"><span>English</span><b>88</b></div>
+  <div class="row"><span>Mathematics</span><b>92</b></div>
+  <div class="row"><span>Science</span><b>84</b></div>
+  <div class="row"><span>ICT</span><b>90</b></div></div>
+  <button class="main">Download Report Card</button>`;
+ }else if(p=='more'){
+  t.innerText='✅ Attendance & Homework';
+  c.innerHTML=`<div class="card">42 Present • 2 Absent • 1 Late<br><br>
+  <span class="green">Today: Present 7:45 AM</span></div>
+  <div class="card">📚 Maths page 24 - Tomorrow<br><br>
+  📚 English reading - Friday<br><br>📚 Science drawing - Monday</div>`;
+ }else{
+  t.innerText='Parent Dashboard';
+  c.innerHTML=`<div class="card"><div class="big">Ama Mensah</div>Class 4B</div>
+  <div class="grid">
+  <div class="card">Fees Balance<div class="big">GH₵450</div></div>
+  <div class="card">Today<div class="big">Present ✅</div></div>
+  <div class="card">Latest Result<div class="big">85%</div></div>
+  <div class="card">Homework<div class="big">3</div></div></div>
+  <div class="card">📢 Announcement<br>PTA Meeting Friday 2PM</div>
+  <button class="main" onclick="page('fees')">Pay MoMo</button>`;
+ }
+}
+</script>
+</body>
+</html>
