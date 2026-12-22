@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MySchool GH</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#dbeafe}
+.phone{max-width:430px;margin:auto;background:#f8fbff;min-height:100vh;padding:18px 16px 95px}
+.hide{display:none!important}
+.logo{text-align:center;margin:35px 0 10px}
+.logo div{font-size:64px}.logo h1{color:#0877e8;margin:5px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 4px 16px #0001}
+button{border:0;border-radius:14px;padding:13px;font-weight:bold;background:#eaf2ff;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px}
+.active{background:#0877e8!important;color:#fff}
+.redBtn{background:#e23!important;color:#fff}
+.orangeBtn{background:#f59e0b!important;color:#fff}
+input{width:100%;padding:15px;margin:9px 0;border:1px solid #cbd9ea;border-radius:14px;font-size:16px}
+.main{width:100%;background:linear-gradient(90deg,#0877e8,#00a6ff);color:#fff;font-size:17px;margin:8px 0}
+.hero{background:linear-gradient(135deg,#0877e8,#00c2ff);color:#fff;border-radius:24px;padding:22px}
+.big{font-size:30px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:#fff;border-radius:20px;padding:17px;box-shadow:0 4px 16px #0001}
+.stat span{font-size:30px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf2f8}
+.green{color:#159947;font-weight:bold}.red{color:#e23;font-weight:bold}
+.badge{background:#dcfce7;color:#15803d;padding:5px 10px;border-radius:20px;font-size:13px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;padding:9px;border-top:1px solid #ddd}
+.nav button{flex:1;background:#fff;font-size:13px}
+.progress{height:12px;background:#e5eef9;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#22c55e}
+</style></head><body>
+<div class="phone">
+
+<section id="login">
+<div class="logo"><div>🎓</div><h1>MySchool GH</h1><p>School management made easy</p></div>
+<div class="card"><h2>Welcome Back 👋</h2>
+<div class="tabs">
+<button class="roleBtn active" onclick="setRole(this,'Parent')">Parent</button>
+<button class="roleBtn" onclick="setRole(this,'Teacher')">Teacher</button>
+<button class="roleBtn" onclick="setRole(this,'Admin')">Admin</button>
+<button class="roleBtn" onclick="setRole(this,'Super')">Super</button>
+</div>
+<input placeholder="🇬🇭 +233 Phone Number">
+<input type="password" placeholder="Password">
+<button class="main" onclick="login()">Login</button>
+<p style="text-align:center">Forgot Password? • Login with OTP</p>
+</div></section>
+
+<section id="app" class="hide">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 id="title"></h2><button onclick="location.reload()">Logout</button></div>
+<div id="content"></div>
+</section>
+</div>
+
+<nav id="nav" class="nav hide">
+<button onclick="page('home')">🏠<br>Home</button>
+<button onclick="page('fees')">💰<br>Fees</button>
+<button onclick="page('results')">📊<br>Results</button>
+<button onclick="page('more')">📚<br>More</button>
+</nav>
+
+<script>
+let userRole='Parent';
+function setRole(btn,r){userRole=r;
+document.querySelectorAll('.roleBtn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');}
+function login(){
+document.getElementById('login').classList.add('hide');
+document.getElementById('app').classList.remove('hide');
+document.getElementById('nav').classList.remove('hide');page('home');}
+function mark(btn,status){
+let box=btn.parentElement;
+box.querySelectorAll('button').forEach(b=>b.classList.remove('active','redBtn','orangeBtn'));
+if(status=='Present')btn.classList.add('active');
+if(status=='Absent')btn.classList.add('redBtn');
+if(status=='Late')btn.classList.add('orangeBtn');
+box.querySelector('.status').innerText=status;}
+function page(p){
+let t=document.getElementById('title'),c=document.getElementById('content');
+
+if(userRole=='Super'){t.innerText='👑 Super Admin';
+c.innerHTML=`<div class="hero"><div class="big">GH₵19,200</div>Total Earned</div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span>🏫</span><div class="big">12</div>Schools</div>
+<div class="stat"><span>👧🏾</span><div class="big">3,840</div>Students</div>
+<div class="stat"><span>✅</span><div class="big">9</div>Active</div>
+<div class="stat"><span>⏳</span><div class="big">3</div>Pending</div></div>
+<div class="card"><h3>Schools</h3>
+<div class="row"><span>Bright Future Academy<br><small>324 students</small></span><span class="badge">Paid</span></div>
+<div class="row"><span>Little Angels<br><small>210 students</small></span><span class="red">Pending</span></div>
+<div class="row"><span>Golden Star School<br><small>410 students</small></span><span class="badge">Paid</span></div></div>
+<button class="main" onclick="alert('School Activated ✅')">Activate School</button>
+<button class="main">+ Add New School</button>`;return;}
+
+if(userRole=='Admin'){t.innerText='🏫 School Admin';
+c.innerHTML=`<div class="hero"><h3>Bright Future Academy</h3><div class="big">GH₵86,500</div>Fees Collected</div>
+<div class="grid" style="margin-top:12px">
+<div class="stat"><span>👧🏾</span><div class="big">324</div>Students</div>
+<div class="stat"><span>👩🏾‍🏫</span><div class="big">18</div>Teachers</div>
+<div class="stat"><span>💰</span><div class="big">78%</div>Fees Paid</div>
+<div class="stat"><span>⚠️</span><div class="big">GH₵23k</div>Outstanding</div></div>
+<div class="card"><div class="progress"><div style="width:78%"></div></div><p>78% fees collected</p></div>
+<button class="main">📢 Send Announcement</button>
+<button class="main">➕ Add Student</button>
+<button class="main">👀 View Defaulters</button>`;return;}
+
+if(userRole=='Teacher'){t.innerText='👩🏾‍🏫 Teacher';
+if(p=='results'){c.innerHTML=`<div class="card"><h3>Enter Marks - Maths</h3>
+<input placeholder="Ama Mensah"><input placeholder="Kwame Boateng">
+<input placeholder="Efua Asante"><button class="main" onclick="alert('Marks Saved ✅')">Save Marks</button></div>`;return;}
+c.innerHTML=`<div class="hero"><h3>Class 4B</h3>32 Students • Today</div>`+
+['Ama Mensah','Kwame Boateng','Efua Asante','Yaw Darko','Akosua Frimpong'].map(n=>
+`<div class="card"><b>${n}</b> <span class="status badge">Present</span><br><br>
+<button class="active" onclick="mark(this,'Present')">Present</button>
+<button onclick="mark(this,'Absent')">Absent</button>
+<button onclick="mark(this,'Late')">Late</button></div>`).join('')+
+`<button class="main" onclick="alert('Attendance Saved ✅ Parents notified')">Save Attendance</button>
+<button class="main" onclick="page('results')">Enter Marks</button>`;return;}
+
+if(p=='fees'){t.innerText='💰 Fees';
+c.innerHTML=`<div class="hero"><p>Term 2 Balance</p><div class="big">GH₵450</div><p>Paid GH₵550 of GH₵1,000</p>
+<div class="progress"><div style="width:55%"></div></div></div>
+<div class="card"><h3>Breakdown</h3>
+<div class="row"><span>Tuition</span><b>GH₵600</b></div>
+<div class="row"><span>Feeding</span><b>GH₵250</b></div>
+<div class="row"><span>Transport</span><b>GH₵150</b></div></div>
+<div class="card"><h3>Payment History</h3>
+<div class="row"><span>MTN MoMo</span><span class="green">GH₵550 ✅</span></div></div>
+<button class="main" onclick="alert('Pay GH₵450 with MTN MoMo')">Pay with MoMo</button>`;}
+
+else if(p=='results'){t.innerText='📊 Results';
+c.innerHTML=`<div class="hero"><p>Average</p><div class="big">85%</div><p>Position: 3rd of 32</p></div>
+<div class="card">
+<div class="row"><span>English</span><b>88</b></div>
+<div class="row"><span>Mathematics</span><b>92</b></div>
+<div class="row"><span>Science</span><b>84</b></div>
+<div class="row"><span>ICT</span><b>90</b></div>
+<div class="row"><span>French</span><b>79</b></div></div>
+<button class="main">Download Report Card</button>`;}
+
+else if(p=='more'){t.innerText='📚 Attendance';
+c.innerHTML=`<div class="card"><h3>Today</h3><span class="green">✅ Present 7:45 AM</span>
+<p>42 Present • 2 Absent • 1 Late this term</p></div>
+<div class="card"><h3>Homework</h3>
+<div class="row"><span>📐 Maths page 24</span><b>Tomorrow</b></div>
+<div class="row"><span>📖 English reading</span><b>Friday</b></div>
+<div class="row"><span>🔬 Science drawing</span><b>Monday</b></div></div>`;}
+
+else{t.innerText='👋 Hello, Mrs Mensah';
+c.innerHTML=`<div class="hero"><div class="big">Ama Mensah</div><p>Class 4B • Bright Future Academy</p>
+<span class="badge">✅ Present Today</span></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat" onclick="page('fees')"><span>💰</span><div class="big">GH₵450</div>Fees Balance</div>
+<div class="stat" onclick="page('results')"><span>📊</span><div class="big">85%</div>Latest Result</div>
+<div class="stat" onclick="page('more')"><span>✅</span><div class="big">42/45</div>Attendance</div>
+<div class="stat" onclick="page('more')"><span>📚</span><div class="big">3</div>Homework</div></div>
+<div class="card"><h3>📢 Announcement</h3><p>PTA Meeting Friday 2PM in school hall.</p></div>
+<button class="main" onclick="page('fees')">Pay Fees with MoMo</button>`;}
+}
+</script></body></html>
