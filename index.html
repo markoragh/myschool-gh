@@ -672,25 +672,29 @@ await setDoc(doc(db,'busLocation',window.schoolDocId()),{...d,schoolId:window.sc
 <script>
 function isTeacherUser(){return typeof teacherProfile!=='undefined'&&teacherProfile&&userRole=='Teacher'}
 function canSeeFees(){return !isTeacherUser()||!!teacherProfile.feeReminders}
-function studentsPage(){
-let list=S.students.map((s,i)=>({s,i}));
-if(isTeacherUser())list=list.filter(x=>teachingClasses().includes(x.s.cls));
-let classes=isTeacherUser()?teachingClasses():CLASSES;
+const _studentsPage=studentsPage;
+studentsPage=function(){
+if(!isTeacherUser())return _studentsPage();
+try{
+let list=S.students.map((s,i)=>({s,i})).filter(x=>teachingClasses().includes(x.s.cls));
+let classes=teachingClasses();
 return `<div class="card"><h3>👥 Students (${list.length})</h3>
 <input id="newStudentName" placeholder="Student name">
 <select id="newStudentClass">${classes.map(c=>`<option>${c}</option>`).join('')}</select>
 <input id="newParentName" placeholder="Parent name">
 <input id="newParentPhone" placeholder="Parent phone e.g. 0244...">
 <input id="newStudentBus" placeholder="Bus (optional)">
-${isTeacherUser()?'<input id="newStudentFees" type="hidden" value="1000">':'<input id="newStudentFees" type="number" placeholder="Fees" value="1000">'}
+<input id="newStudentFees" type="hidden" value="1000">
 <button class="btn" onclick="addStudent()">➕ Add Student</button></div>
 <div class="card"><h3>📥 Bulk Import</h3>
-<p class="muted">One per line: Name, Class, Parent, Phone, Bus${isTeacherUser()?'':' , Fees'}</p>
+<p class="muted">One per line: Name, Class, Parent, Phone, Bus</p>
 <textarea id="bulkStudents" rows="6" placeholder="Ama Serwaa, Basic 1, Mrs Serwaa, 0244000000, Bus 1"></textarea>
 <button class="btn" onclick="bulkAddStudents()">📥 Import</button></div>
 <div class="card"><table><tr><th>Name</th><th>Class</th><th>Parent</th><th>Phone</th>${canSeeFees()?'<th>Fees</th><th>Paid</th><th>Status</th>':''}<th></th></tr>
-${list.map(({s,i})=>`<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.parent||''}</td><td>${s.phone||''}</td>${canSeeFees()?`<td>GH₵${s.fees||0}</td><td>GH₵${s.paid||0}</td><td>${(s.paid||0)>=(s.fees||0)?'✅ Paid':(s.paid||0)>0?'🟡 Part':'🔴 Owing'}</td>`:''}<td><button onclick="editStudent(${i})">✏️</button>${isTeacherUser()?'':`<button onclick="deleteStudent(${i})">🗑️</button>`}</td></tr>`).join('')}
-</table></div>`}
+${list.map(({s,i})=>`<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.parent||''}</td><td>${s.phone||''}</td>${canSeeFees()?`<td>GH₵${s.fees||0}</td><td>GH₵${s.paid||0}</td><td>${(s.paid||0)>=(s.fees||0)?'✅ Paid':(s.paid||0)>0?'🟡 Part':'🔴 Owing'}</td>`:''}<td><button onclick="editStudent(${i})">✏️</button></td></tr>`).join('')}
+</table></div>`;
+}catch(e){alert('Error: '+e.message);return _studentsPage()}
+};
 const _addStudent=addStudent;
 addStudent=function(){if(isTeacherUser()){document.getElementById('newStudentClass').value=teacherProfile.classTeacher;document.getElementById('newStudentFees').value=1000}_addStudent()};
 const _bulkAddStudents=bulkAddStudents;
