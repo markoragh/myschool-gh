@@ -317,10 +317,17 @@ async function checkSignup(){let f=await window.fbFindStudentByPhone(normalizePh
 if(!f){$('signupMsg').innerHTML='<div class="error">🚫 Not registered</div>';return}
 applyParentFound(f);$('signupMsg').innerHTML=`<div class="success">✅ ${f.children.map(c=>c.name).join(', ')}</div>`;
 $('otpBox').classList.remove('hide')}
-async function loadAll(){let cls=userRole=='Teacher'?myClass():userRole=='Parent'?myChild().cls:'Class 4';
-await window.fbLoadStudents();await window.fbLoadResults(cls);await window.fbLoadHomework(cls);
-await window.fbLoadAttendance(cls);await window.fbLoadFees();await window.fbLoadSubscription();
-await window.fbLoadPickup();await window.fbLoadSchoolSettings();await window.fbLoadAnnouncements();await window.fbLoadBusLocation()}
+async function loadAll(){
+let cls=userRole=='Teacher'?myClass():userRole=='Parent'?myChild().cls:'Class 4';
+let jobs=[window.fbLoadStudents(),window.fbLoadSchoolSettings(),window.fbLoadAnnouncements(),window.fbLoadSubscription()];
+if(userRole=='Teacher'||userRole=='Parent'){
+jobs.push(window.fbLoadResults(cls),window.fbLoadHomework(cls),window.fbLoadAttendance(cls),window.fbLoadPickup());
+}
+if(userRole=='Parent')jobs.push(window.fbLoadFees(),window.fbLoadBusLocation());
+if(userRole=='Driver')jobs.push(window.fbLoadBusLocation());
+await Promise.allSettled(jobs);
+}
+
 async function verifyOtp(){if($('otpInput').value!='1234')return alert('Wrong OTP');
 try{await window.fbSignup(normalizePhone($('signupPhone').value)+'@myschoolgh.app',$('signupPassword').value);
 userRole='Parent';await loadAll();enterApp()}catch(e){alert(e.message)}}
