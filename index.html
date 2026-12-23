@@ -838,5 +838,52 @@ function autoComment(name, subject, mark){
 function autoCommentButton(){
   return `<button class="outlineBtn" onclick="let m=prompt('Enter mark 0-100'); let n=prompt('Student name'); let s=prompt('Subject'); if(m) alert(autoComment(n||'Student', s||'Subject', m))">🤖 Auto Comment</button>`;
 }
+// CUSTOM SUBJECT - Let teachers type their own subject
+function addCustomSubject(){
+  // Find all subject dropdowns
+  let selects = document.querySelectorAll('select');
+  selects.forEach(sel=>{
+    if(sel.innerHTML.includes('Mathematics') && !sel.innerHTML.includes('Type Your Own')){
+      // Add "Type Your Own" option
+      let opt = document.createElement('option');
+      opt.value = '__custom__';
+      opt.text = '✏️ Type Your Own Subject...';
+      sel.appendChild(opt);
+      // When teacher picks it, ask for subject
+      sel.addEventListener('change', function(){
+        if(this.value === '__custom__'){
+          let custom = prompt('Type your subject: e.g. OWOP, History, Physics, Ga, etc.');
+          if(custom && custom.trim() !== ''){
+            custom = custom.trim();
+            // Add it to the list so other teachers can pick it too
+            let newOpt = document.createElement('option');
+            newOpt.value = custom;
+            newOpt.text = custom;
+            // Insert before the custom option
+            this.insertBefore(newOpt, opt);
+            this.value = custom;
+            // Save to localStorage so it stays
+            let saved = JSON.parse(localStorage.getItem('customSubjects') || '[]');
+            if(!saved.includes(custom)) saved.push(custom);
+            localStorage.setItem('customSubjects', JSON.stringify(saved));
+            alert('✅ Subject "' + custom + '" added!');
+          } else {
+            this.value = 'Mathematics';
+          }
+        }
+      });
+      // Load saved custom subjects
+      let saved = JSON.parse(localStorage.getItem('customSubjects') || '[]');
+      saved.forEach(s=>{
+        if(!sel.innerHTML.includes(s)){
+          let o = document.createElement('option');
+          o.value = s; o.text = s;
+          sel.insertBefore(o, opt);
+        }
+      });
+    }
+  });
+}
+setInterval(addCustomSubject, 2000);
 </script>
 </body></html>
