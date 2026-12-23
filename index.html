@@ -823,5 +823,20 @@ trySendOffline();
 function offlineBadge(){
   return navigator.onLine ? '🟢 Online' : '🔴 Offline - Will save';
 }
+// AUTO REPORT COMMENTS - Teacher enters marks, app writes comment
+function autoComment(name, subject, mark){
+  mark = Number(mark);
+  let c = '';
+  if(mark >= 90) c = `${name} is excellent in ${subject}. Keep it up! Outstanding work.`;
+  else if(mark >= 75) c = `${name} is doing very well in ${subject}. Very good effort.`;
+  else if(mark >= 60) c = `${name} is doing well in ${subject}. With a little more practice, will improve.`;
+  else if(mark >= 50) c = `${name} is trying in ${subject}. Needs more practice and homework.`;
+  else if(mark >= 40) c = `${name} needs support in ${subject}. Please encourage reading and practice at home.`;
+  else c = `${name} needs extra help in ${subject}. Teacher and parent should meet to support.`;
+  return c;
+}
+function autoCommentButton(){
+  return `<button class="outlineBtn" onclick="let m=prompt('Enter mark 0-100'); let n=prompt('Student name'); let s=prompt('Subject'); if(m) alert(autoComment(n||'Student', s||'Subject', m))">🤖 Auto Comment</button>`;
+}
 </script>
 </body></html>
