@@ -12,8 +12,8 @@ const perm=await Notification.requestPermission(); if(perm!=='granted')return;
 const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js');
 const token=await getToken(messaging,{vapidKey:'BKyb7pamn9KqO5KVvLNsGKYgWOhDBqkUHd30SG8HYIDlOYMNuKWpSXqLga7iAw35YOd_jBItjCGBYdmUO6wACHk',serviceWorkerRegistration:reg});
 if(token){localStorage.setItem('fcmToken',token);
-if(currentUser)await setDoc(doc(db,'users',currentUser.uid),{fcmToken:token,pushUpdated:Date.now()},{merge:true});
-alert('Push notifications ON ✅');}
-}catch(e){console.log('Push error',e);}}
+await setDoc(doc(db,'fcmTokens',token.slice(-24)),{fcmToken:token,pushUpdated:Date.now()},{merge:true});/*if(currentUser)await setDoc(doc(db,'users',currentUser.uid),{fcmToken:token,pushUpdated:Date.now()},{merge:true});
+*/alert('Push notifications ON ✅');}
+}catch(e){alert('Push error',e);}}
 document.addEventListener('click',function once(){document.removeEventListener('click',once);setTimeout(registerPush,1000);});
 const b=document.createElement('button');b.textContent='🔔 Enable Notifications';b.style.cssText='position:fixed;bottom:90px;right:16px;z-index:99999;padding:14px;background:#f59e0b;color:#fff;border:0;border-radius:30px;font-weight:bold';b.onclick=()=>{if(!(currentUser=auth.currentUser)){alert('Login first');return}b.remove();registerPush()};document.body.appendChild(b);A
