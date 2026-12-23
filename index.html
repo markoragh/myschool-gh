@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MySchool GH</title><meta name="theme-color" content="#0877e8">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.PNG"><link rel="apple-touch-icon" href="icon.PNG">
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#dbeafe;color:#10233f}
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#063b8f,#0877e8,#00a6ff);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;transition:.5s}
+#splash img{width:130px;height:130px;border-radius:32px}#splash h1{font-size:34px;margin:16px 0 4px}
+.phone{max-width:430px;margin:auto;background:#f4f9ff;min-height:100vh;padding-bottom:96px}.hide{display:none!important}
+.head{background:linear-gradient(135deg,#063b8f,#0877e8,#00a6ff);color:#fff;padding:22px 18px 34px;border-radius:0 0 34px 34px}
+.head h1{margin:14px 0 3px;font-size:27px}.head p{opacity:.9;margin:2px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.bell{background:#fff;color:#0877e8;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:20px;cursor:pointer}
+.dot{position:absolute;top:2px;right:2px;background:#e23;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:bold}
+.wrap{padding:0 16px;margin-top:-20px}.card{background:#fff;border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 6px 20px #0b3b7614}
+.child{display:flex;align-items:center;gap:13px}.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#0877e8);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:bold;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}.small{width:44px;height:44px}.large{width:96px;height:96px;margin:auto;font-size:42px}
+.pill{background:#e0f0ff;color:#0877e8;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.blue{background:linear-gradient(135deg,#075fc4,#0096ff);color:#fff;border-radius:24px;padding:20px;margin:12px 0}
+.cols{display:flex;justify-content:space-between;text-align:center}.big{font-size:28px;font-weight:800}
+.blue .big{font-size:21px}.bar{height:9px;background:#dbeafe;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:#ffc107}
+button{border:0;border-radius:15px;padding:13px;font-weight:bold;background:#eaf2ff;cursor:pointer}
+.main{width:100%;background:linear-gradient(90deg,#0877e8,#00a6ff);color:#fff;margin:7px 0;font-size:16px}
+.yellow{width:100%;background:#ffc107;padding:17px;margin:7px 0;font-size:17px}
+.greenBtn{width:100%;background:#22b573;color:#fff;padding:18px;margin:10px 0;font-size:18px;border-radius:18px}
+.denyBtn{width:100%;background:#e11d48;color:#fff;padding:18px;margin:7px 0;font-size:18px}
+.callBtn{background:#22b573;color:#fff;flex:1}.waBtn{background:#25d366;color:#fff;flex:1}
+.officeBtn{background:#0877e8;color:#fff;flex:1}.gateBtn{background:#f59e0b;color:#fff;flex:1}
+.redBtn{width:100%;background:#fff1f2;color:#e23;margin:7px 0}.outlineBtn{width:100%;background:#fff;color:#0877e8;border:1.5px solid #bcd8f7;margin:7px 0}
+.delBtn{background:#fff1f2;color:#e23}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:#fff;border-radius:22px;padding:17px;box-shadow:0 6px 20px #0b3b7614;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf2f8;gap:8px}
+.green{color:#159947;font-weight:bold}.badge{background:#dcfce7;color:#15803d;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.badgeAmber{background:#fef3c7;color:#b45309;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #cbd9ea;border-radius:15px;font-size:16px;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tabs button{padding:12px 2px;font-size:13px}
+.authTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.authTabs button{padding:14px}
+.active{background:#0877e8!important;color:#fff}.presentBtn{background:#22b573!important;color:#fff}
+.absentBtn{background:#f43f5e!important;color:#fff}.lateBtn{background:#f59e0b!important;color:#fff}
+.att button{padding:9px;background:#fff;border:1px solid #d7e3f2}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fffffff2;display:flex;padding:9px;border-top:1px solid #e3edf8;z-index:5}
+.nav button{flex:1;background:transparent;color:#64748b;font-size:12px}.nav .on{background:#e0f0ff;color:#0877e8}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:13px}
+.quick span{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#e0f0ff;font-size:24px}
+.upload{text-align:center;border:2px dashed #9ec9f5;border-radius:18px;padding:16px;margin:10px 0}
+.upload .avatar{width:110px;height:110px;margin:auto;border-radius:24px}
+.map{height:260px;border-radius:22px;background:linear-gradient(135deg,#cdeffd,#dcfce7,#fef3c7);display:grid;place-items:center;font-size:70px;text-align:center}
+.live{background:#e23;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.network{display:flex;align-items:center;gap:12px;border:2px solid #e2e8f0;border-radius:16px;padding:14px;margin:9px 0}
+.netLogo{width:56px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.notif{padding:14px;cursor:pointer}.unread{background:#eaf4ff;border-radius:14px;margin:6px 0}
+.btnRow{display:flex;gap:8px;margin-top:9px}.btnRow a{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font-weight:bold}
+.error{background:#fff1f2;color:#be123c;border-radius:16px;padding:15px;text-align:center}
+.success{background:#e9f9ef;color:#15803d;border-radius:16px;padding:15px;text-align:center}
+.otp{font-size:30px;text-align:center;letter-spacing:12px;font-weight:bold}
+.alertCard{background:#fff7e5;border:2px solid #f59e0b;border-radius:22px;padding:17px;margin:12px 0;cursor:pointer}
+.visitorPhoto{height:280px;border-radius:22px;background:#fde68a;display:grid;place-items:center;font-size:100px;overflow:hidden}
+.visitorPhoto img,.hwPhoto{width:100%;height:100%;object-fit:cover}.hwPhoto{height:auto;max-height:240px;border-radius:16px}
+.scoreRow{display:grid;grid-template-columns:1fr 62px 62px 52px 38px;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid #edf2f8}
+.scoreRow input{padding:10px 4px;margin:0;text-align:center;font-weight:bold}
+.grade{text-align:center;background:#22b573;color:#fff;border-radius:9px;padding:5px;font-weight:bold}
+.subj{display:grid;grid-template-columns:105px 1fr 36px 34px;gap:8px;align-items:center;padding:11px 0}
+.logo{width:104px;height:104px;border-radius:28px}
+.childTabs{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:6px}
+.childTabs button{flex:0 0 auto;border-radius:30px;padding:12px 18px;white-space:nowrap}
+@media print{.nav,.head{display:none}.phone{padding:0}}
+</style></head><body>
+<div id="splash"><img src="icon.PNG" onerror="this.outerHTML='<div style=font-size:80px>🎓</div>'"><h1>MySchool GH</h1><p>School management made easy</p></div>
+<div class="phone">
+<section id="login"><div class="head" style="text-align:center;padding-top:44px">
+<img class="logo" src="icon.PNG" onerror="this.outerHTML='<div style=font-size:64px>🎓</div>'">
+<h1>MySchool GH</h1><p>School management made easy</p></div>
+<div class="wrap"><div class="card">
+<div class="authTabs"><button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+<button id="signupTab" onclick="showAuth('signup')">Sign Up</button></div>
+<div id="loginBox"><h2>Welcome Back 👋</h2><div class="tabs">
+<button class="roleBtn active" onclick="setRole(this,'Parent')">Parent</button>
+<button class="roleBtn" onclick="setRole(this,'Teacher')">Teacher</button>
+<button class="roleBtn" onclick="setRole(this,'Admin')">Admin</button>
+<button class="roleBtn" onclick="setRole(this,'Driver')">Driver</button>
+<button class="roleBtn" onclick="setRole(this,'Super')">Super</button></div>
+<input id="loginEmail" placeholder="Email or Phone"><input id="loginPassword" type="password" placeholder="Password">
+<button class="main" onclick="login()">Login</button>
+<button class="outlineBtn" onclick="forgotPassword()">Forgot Password?</button>
+<button class="outlineBtn" id="installBtn" style="display:none" onclick="installApp()">📲 Install App</button></div>
+<div id="signupBox" class="hide"><h2>Sign Up</h2>
+<div class="tabs" style="grid-template-columns:repeat(4,1fr)">
+<button class="suBtn active" onclick="showSignup('Parent',this)">Parent</button>
+<button class="suBtn" onclick="showSignup('Admin',this)">Admin</button>
+<button class="suBtn" onclick="showSignup('Teacher',this)">Teacher</button>
+<button class="suBtn" onclick="showSignup('Driver',this)">Driver</button></div>
+<div id="suParent"><input id="signupPhone" placeholder="0244 123 456">
+<button class="main" onclick="checkSignup()">Check Number</button><div id="signupMsg"></div>
+<div id="otpBox" class="hide"><input id="otpInput" class="otp" maxlength="4" placeholder="1234">
+<input id="signupPassword" type="password" placeholder="Create Password">
+<button class="greenBtn" onclick="verifyOtp()">Verify ✅</button></div></div>
+<div id="suAdmin" class="hide"><input id="suSchoolName" placeholder="School Name">
+<input id="suAdminName" placeholder="Admin Name"><input id="suAdminEmail" placeholder="Admin Email">
+<input id="suAdminPassword" type="password" placeholder="Password">
+<input id="suAdminStudents" type="number" placeholder="Students">
+<button class="greenBtn" onclick="adminSignup()">Create School ✅</button></div>
+<div id="suTeacher" class="hide"><input id="suTeacherName" placeholder="Teacher Name">
+<input id="suTeacherCode" placeholder="Teacher Code"><input id="suTeacherEmail" placeholder="Teacher Email">
+<input id="suTeacherPassword" type="password" placeholder="Password">
+<button class="greenBtn" onclick="teacherSignup()">Join ✅</button></div>
+<div id="suDriver" class="hide"><input id="suDriverName" placeholder="Driver Name">
+<input id="suDriverCode" placeholder="Driver Code"><input id="suDriverEmail" placeholder="Driver Email">
+<input id="suDriverPassword" type="password" placeholder="Password">
+<button class="greenBtn" onclick="driverSignup()">Join ✅</button></div>
+</div></div></div></section>
+<section id="app" class="hide"><div id="content"></div></section></div>
+<nav id="nav" class="nav hide"></nav>
+<script>
+const $=id=>document.getElementById(id);
+setTimeout(()=>{let s=$('splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},1400);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').style.display='block'});
+async function installApp(){if(!installPrompt){alert('Share > Add to Home Screen');return}installPrompt.prompt()}
+if('Notification' in window&&Notification.permission=='default')Notification.requestPermission().catch(()=>{});
+let userRole='Parent',cur='home',resultSubjectSel='Mathematics',selectedClass=null,gpsWatch=null;
+let currentSchool=null,teacherRequests=[],teacherProfile=null;
+const SUBJECTS=['Mathematics','English','Science','Social Studies','Computing','Creative Arts','RME','French','Twi'];
+const CLASSES=['Creche','Nursery','KG 1','KG 2','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','JHS 1','JHS 2','JHS 3'];
+const classOptions=s=>CLASSES.map(c=>`<option ${c==s?'selected':''}>${c}</option>`).join('');
+const subjectOptions=s=>SUBJECTS.map(c=>`<option ${c==s?'selected':''}>${c}</option>`).join('');
+function teachingClasses(){if(!teacherProfile)return['Class 4'];let l=[];
+if(teacherProfile.classTeacher&&teacherProfile.classTeacher!='None')l.push(teacherProfile.classTeacher);
+(teacherProfile.subjects||[]).forEach(x=>{if(!l.includes(x.cls))l.push(x.cls)});return l.length?l:['Class 4']}
+function myClass(){return selectedClass||teachingClasses()[0]}
+function mySubjects(){if(!teacherProfile)return SUBJECTS;
+if(teacherProfile.classTeacher==myClass())return SUBJECTS;
+let l=(teacherProfile.subjects||[]).filter(x=>x.cls==myClass()).map(x=>x.subject);return l.length?l:SUBJECTS}
+async function changeClass(cls){selectedClass=cls;await loadAll();page(cur)}
+function classSelector(){let l=teachingClasses();if(l.length<2)return'';
+return `<select onchange="changeClass(this.value)">${l.map(c=>`<option ${c==myClass()?'selected':''}>${c}</option>`).join('')}</select>`}
+function myChild(){return window.myChildData||{name:'Student',cls:'Class 4',parent:'Parent',phone:'',bus:'No Bus',fees:1000}}
+function totalFees(){return myChild().fees||1000}
+function studentsData(){return Array.isArray(window.cloudStudents)?window.cloudStudents:[]}
+function studentNames(){return studentsData().map(s=>s.name)}
+async function selectChild(i){window.myChildData=window.myChildrenData[i];await loadAll();page('home')}
+function childTabs(){let l=window.myChildrenData||[];if(l.length<2)return'';
+return `<div class="childTabs">${l.map((c,i)=>`<button class="${c.name==myChild().name?'active':''}" onclick="selectChild(${i})">${c.name}</button>`).join('')}</div>`}
+async function addStudent(){let name=$('newStudentName').value.trim();if(!name)return alert('Enter name');
+let l=studentsData().slice();l.push({name,cls:$('newStudentClass').value,parent:$('newParentName').value,phone:normalizePhone($('newParentPhone').value),bus:$('newStudentBus').value,fees:+$('newStudentFees').value||1000});
+try{await window.fbSaveStudents(l);alert('✅');page('students')}catch(e){alert(e.message)}}
+async function bulkAddStudents(){let l=studentsData().slice(),n=0;
+$('bulkStudents').value.split('\n').filter(x=>x.trim()).forEach(line=>{let p=line.split(',').map(x=>x.trim());
+if(p.length>=4){l.push({name:p[0],cls:p[1],parent:p[2],phone:normalizePhone(p[3]),bus:p[4]||'No Bus',fees:+p[5]||1000});n++}});
+try{await window.fbSaveStudents(l);alert('✅ '+n);page('students')}catch(e){alert(e.message)}}
+async function deleteStudent(i){let l=studentsData().slice();if(!confirm('Delete '+l[i].name+'?'))return;l.splice(i,1);
+try{await window.fbSaveStudents(l);page('students')}catch(e){alert(e.message)}}
+async function editStudent(i){let l=studentsData().slice(),s=l[i];
+let name=prompt('Student name',s.name);if(!name)return;
+s.name=name;s.cls=prompt('Class',s.cls)||s.cls;s.parent=prompt('Parent',s.parent)||s.parent;
+s.phone=normalizePhone(prompt('Parent phone',s.phone)||s.phone);s.bus=prompt('Bus',s.bus)||s.bus;
+s.fees=+prompt('Fees',s.fees)||s.fees;
+try{await window.fbSaveStudents(l);alert('✅ Updated');page('students')}catch(e){alert(e.message)}}
+function filterStudents(q){document.querySelectorAll('.studentRow').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?'flex':'none')}
+function studentsPage(){let l=studentsData();
+return head('Students',l.length+'')+`<div class="wrap">
+<input placeholder="🔍 Search student, class, parent" oninput="filterStudents(this.value)">
+<div class="card">${l.map((s,i)=>`<div class="row studentRow"><div class="avatar small">${s.name[0]}</div>
+<div style="flex:1"><b>${s.name}</b><br><small>${s.cls} • ${s.parent} • ${s.phone}<br>🚌 ${s.bus} • GH₵${s.fees}</small></div>
+<a href="tel:${telLink(s.phone)}" style="text-decoration:none">📞</a>
+<button onclick="editStudent(${i})">✏️</button><button class="delBtn" onclick="deleteStudent(${i})">🗑️</button></div>`).join('')||'No students'}</div>
+<div class="card"><h3>➕ Add</h3><input id="newStudentName" placeholder="Student">
+<select id="newStudentClass">${classOptions('Class 4')}</select>
+<input id="newParentName" placeholder="Parent"><input id="newParentPhone" placeholder="Phone">
+<select id="newStudentBus"><option>No Bus</option><option>Bus 1</option><option>Bus 2</option><option>Bus 3</option></select>
+<input id="newStudentFees" type="number" value="1000"><button class="greenBtn" onclick="addStudent()">Add ✅</button></div>
+<div class="card"><h3>📋 Bulk</h3><textarea id="bulkStudents" rows="6" placeholder="Name, Class, Parent, Phone, Bus, Fees"></textarea>
+<button class="greenBtn" onclick="bulkAddStudents()">Add All ✅</button></div></div>`}
+async function approveTeacher(i){let t=teacherRequests[i];
+let subjects=$('extraSub'+i).value=='None'?[]:[{cls:$('extraCls'+i).value,subject:$('extraSub'+i).value}];
+try{await window.fbUpdateTeacher(t.id,{status:'Approved',classTeacher:$('classTeacher'+i).value,subjects});
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id);alert('✅');page('teachers')}catch(e){alert(e.message)}}
+async function approveDriver(i){let t=teacherRequests[i];
+try{await window.fbUpdateTeacher(t.id,{status:'Approved',bus:$('bus'+i).value,route:$('route'+i).value});
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id);alert('✅');page('drivers')}catch(e){alert(e.message)}}
+async function rejectTeacher(i){let t=teacherRequests[i];
+try{await window.fbUpdateTeacher(t.id,{status:'Rejected'});
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id);page(t.type=='Driver'?'drivers':'teachers')}catch(e){alert(e.message)}}
+function teachersPage(){let l=teacherRequests.map((t,i)=>({t,i})).filter(x=>x.t.type!='Driver');
+return head('Teachers','')+`<div class="wrap"><div class="card"><b>👨‍🏫 ${currentSchool?currentSchool.teacherCode:'-'}</b></div>
+${l.map(({t,i})=>`<div class="card"><div class="row"><b>${t.name}</b><span class="badgeAmber">${t.status}</span></div>
+<select id="classTeacher${i}"><option>None</option>${classOptions(t.classTeacher||'Class 4')}</select>
+<select id="extraCls${i}">${classOptions('JHS 1')}</select>
+<select id="extraSub${i}"><option>None</option>${subjectOptions('Science')}</select>
+<button class="greenBtn" onclick="approveTeacher(${i})">✅ Approve</button>
+<button class="redBtn" onclick="rejectTeacher(${i})">🚫 Reject</button></div>`).join('')||'<div class="card">None</div>'}</div>`}
+function driversPage(){let l=teacherRequests.map((t,i)=>({t,i})).filter(x=>x.t.type=='Driver');
+return head('Drivers','')+`<div class="wrap"><div class="card"><b>🚌 ${currentSchool?(currentSchool.driverCode||'Old'):'-'}</b></div>
+${l.map(({t,i})=>`<div class="card"><div class="row"><b>${t.name}</b><span class="badgeAmber">${t.status}</span></div>
+<select id="bus${i}"><option>Bus 1</option><option ${t.bus=='Bus 2'?'selected':''}>Bus 2</option><option>Bus 3</option></select>
+<input id="route${i}" value="${t.route||''}" placeholder="Route">
+<button class="greenBtn" onclick="approveDriver(${i})">✅ Approve</button>
+<button class="redBtn" onclick="rejectTeacher(${i})">🚫 Reject</button></div>`).join('')||'<div class="card">None</div>'}</div>`}
+function schoolSettings(){return window.cloudSchoolSettings||{name:currentSchool?currentSchool.name:'My School',office:'',gate:'',whatsapp:'',driverPhone:'',momo:'',momoName:'',telecel:'',at:'',bankName:'',bankAccount:'',bankAccountName:''}}
+function telLink(p){p=(p||'').replace(/\s/g,'');return p.startsWith('0')?'+233'+p.slice(1):p}
+function waLink(p){return 'https://wa.me/'+telLink(p).replace('+','')}
+function gradeOf(t){return t>=80?'A':t>=70?'B':t>=60?'C':t>=50?'D':'F'}
+function homeworkData(){return window.cloudHomework||[]}
+function attendanceData(){return window.cloudAttendance||{}}
+function announcements(){return window.cloudAnnouncements||[]}
+async function postAnnouncement(){let title=$('annTitle').value.trim(),msg=$('annMsg').value.trim();
+if(!title||!msg)return alert('Enter announcement');
+let l=announcements().slice();l.unshift({title,msg,date:new Date().toLocaleDateString()});
+try{await window.fbSaveAnnouncements(l);alert('📢 Sent to parents');page('home')}catch(e){alert(e.message)}}
+function subData(){return window.cloudSubscription||{school:currentSchool?currentSchool.name:'My School',students:324,momo:'0244000000',trialStart:new Date().toISOString(),paidUntil:'',paymentRef:''}}
+function subPrice(n){return n<200?200:n<=500?350:500}
+function subDaysLeft(){let s=subData(),end=s.paidUntil?new Date(s.paidUntil):new Date(new Date(s.trialStart).getTime()+30*86400000);
+return Math.ceil((end-new Date())/86400000)}
+function subLocked(){return subDaysLeft()<-7}
+function subLabel(){return subDaysLeft()>=0?'🎁 '+subDaysLeft()+' days left':'⚠️ Expired'}
+async function submitSubPayment(){let s=subData();s.school=currentSchool?currentSchool.name:s.school;
+s.students=currentSchool?currentSchool.students:s.students;s.paymentRef=$('subRef').value;s.status='Pending';
+try{await window.fbSaveSubscription(s);alert('✅ Sent to Super Admin');page('subscription')}catch(e){alert(e.message)}}
+function subscriptionPage(){let s=subData();
+return head('Subscription',s.school)+`<div class="wrap"><div class="blue"><div class="big">GH₵${subPrice(s.students)}/month</div><p>${subLabel()}</p></div>
+<div class="card"><p>Pay owner MoMo</p><div class="big">${s.momo}</div>
+<input id="subRef" placeholder="Reference"><button class="greenBtn" onclick="submitSubPayment()">✅ Paid</button></div></div>`}
+function calcScore(i){let t=Math.min(30,+$('class'+i).value||0)+Math.min(70,+$('exam'+i).value||0);
+$('total'+i).innerText=t;$('grade'+i).innerText=gradeOf(t)}
+function teacherResultsPage(){if(!mySubjects().includes(resultSubjectSel))resultSubjectSel=mySubjects()[0];
+let saved=(window.cloudResults[resultSubjectSel]||{}).scores||{};
+let names=studentsData().filter(s=>s.cls==myClass()).map(s=>s.name);
+return head('Results',myClass())+`<div class="wrap"><div class="card">${classSelector()}
+<select onchange="resultSubjectSel=this.value;page('results')">${mySubjects().map(s=>`<option ${s==resultSubjectSel?'selected':''}>${s}</option>`).join('')}</select>
+${names.map((name,i)=>{let v=saved[name]||[0,0];return `<div class="scoreRow"><b>${name}</b>
+<input id="class${i}" type="number" value="${v[0]}" oninput="calcScore(${i})">
+<input id="exam${i}" type="number" value="${v[1]}" oninput="calcScore(${i})">
+<b id="total${i}">${v[0]+v[1]}</b><span class="grade" id="grade${i}">${gradeOf(v[0]+v[1])}</span></div>`}).join('')||'No students'}
+<button class="main" onclick="publishResults(false)">💾 Draft</button>
+<button class="greenBtn" onclick="publishResults(true)">📩 Publish</button></div></div>`}
+async function publishResults(pub){let names=studentsData().filter(s=>s.cls==myClass()).map(s=>s.name),scores={};
+names.forEach((n,i)=>scores[n]=[Math.min(30,+$('class'+i).value||0),Math.min(70,+$('exam'+i).value||0)]);
+try{await window.fbSaveSubject(myClass(),resultSubjectSel,scores,pub?'published':'draft');alert('✅');page('results')}catch(e){alert(e.message)}}
+function parentResultsPage(){let cloud=window.cloudResults||{},name=myChild().name;
+let subjects=SUBJECTS.filter(s=>cloud[s]&&cloud[s].status=='published'&&cloud[s].scores[name])
+.map(s=>[s,cloud[s].scores[name][0]+cloud[s].scores[name][1]]);
+if(!subjects.length)return head('Results',myChild().cls)+`<div class="wrap">${childTabs()}${child()}<div class="card">📊 Not published</div></div>`;
+let avg=Math.round(subjects.reduce((a,s)=>a+s[1],0)/subjects.length);
+return head('Report Card',myChild().cls)+`<div class="wrap">${childTabs()}${child()}
+<div class="blue"><div class="big">${avg}% ${gradeOf(avg)}</div></div>
+<div class="card">${subjects.map(s=>`<div class="subj"><b>${s[0]}</b><div class="bar"><i style="width:${s[1]}%;background:#0877e8"></i></div><b>${s[1]}</b><span class="grade">${gradeOf(s[1])}</span></div>`).join('')}</div>
+<button class="main" onclick="window.print()">🖨️ Print / Save Report</button></div>`}
+function teacherHomeworkPage(){return head('Homework',myClass())+`<div class="wrap"><div class="card">${classSelector()}
+<select id="hwSubject">${mySubjects().map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="hwTitle" placeholder="Title"><textarea id="hwInstructions" placeholder="Instructions"></textarea>
+<select id="hwDue"><option>Tomorrow</option><option>Friday</option></select>
+${uploadBox('Homework Photo','homeworkPhoto','📚')}
+<button class="greenBtn" onclick="sendHomework()">📩 Send</button></div></div>`}
+async function sendHomework(){let l=homeworkData();
+l.unshift({subject:$('hwSubject').value,title:$('hwTitle').value,instructions:$('hwInstructions').value,due:$('hwDue').value,done:false,photo:localStorage.getItem('homeworkPhoto')||''});
+try{await window.fbSaveHomework(myClass(),l);alert('✅');page('more')}catch(e){alert(e.message)}}
+async function markHomework(i){let l=homeworkData();l[i].done=!l[i].done;
+try{await window.fbSaveHomework(myChild().cls,l);page('homework')}catch(e){alert(e.message)}}
+function parentHomeworkPage(){let l=homeworkData();
+return head('Homework',myChild().cls)+`<div class="wrap">${childTabs()}${child()}
+${l.map((h,i)=>`<div class="card"><span class="pill">${h.subject}</span> ${h.due}<h3>${h.title}</h3><p>${h.instructions}</p>
+${h.photo?`<img class="hwPhoto" src="${h.photo}">`:''}
+<button class="${h.done?'main':'greenBtn'}" onclick="markHomework(${i})">${h.done?'✅ Done':'Mark Done'}</button></div>`).join('')||'<div class="card">📚 None</div>'}</div>`}
+async function saveAttendance(){let data={};
+document.querySelectorAll('.attRow').forEach(r=>{let s=r.querySelector('.presentBtn,.absentBtn,.lateBtn');data[r.dataset.name]=s?s.dataset.s:'Present'});
+try{await window.fbSaveAttendance(myClass(),data);alert('✅');page('home')}catch(e){alert(e.message)}}
+async function saveSettings(){let s={name:$('schoolName').value,office:$('officePhone').value,gate:$('gatePhone').value,whatsapp:$('schoolWhatsapp').value,driverPhone:$('driverPhone').value,momo:$('schoolMomo').value,momoName:$('schoolMomoName').value,telecel:$('schoolTelecel').value,at:$('schoolAT').value,bankName:$('bankName').value,bankAccount:$('bankAccount').value,bankAccountName:$('bankAccountName').value};
+try{await window.fbSaveSchoolSettings(s);alert('Saved ✅');page('settings')}catch(e){alert(e.message)}}
+function settingsPage(){let s=schoolSettings();
+return head('Settings','Admin')+`<div class="wrap"><div class="card">
+<label>School</label><input id="schoolName" value="${s.name||''}">
+<label>Office 📞</label><input id="officePhone" value="${s.office||''}">
+<label>Gate 📞</label><input id="gatePhone" value="${s.gate||''}">
+<label>WhatsApp</label><input id="schoolWhatsapp" value="${s.whatsapp||''}">
+<label>Driver 📞</label><input id="driverPhone" value="${s.driverPhone||''}">
+<h3>💳 Payments</h3><label>MTN</label><input id="schoolMomo" value="${s.momo||''}">
+<label>MoMo Name</label><input id="schoolMomoName" value="${s.momoName||''}">
+<label>Telecel</label><input id="schoolTelecel" value="${s.telecel||''}">
+<label>AT</label><input id="schoolAT" value="${s.at||''}">
+<label>Bank</label><input id="bankName" value="${s.bankName||''}">
+<label>Account</label><input id="bankAccount" value="${s.bankAccount||''}">
+<label>Account Name</label><input id="bankAccountName" value="${s.bankAccountName||''}">
+<button class="main" onclick="saveSettings()">Save ✅</button></div></div>`}
+function normalizePhone(p){p=(p||'').replace(/\s/g,'');return p.startsWith('+233')?'0'+p.slice(4):p}
+function showAuth(t){$('loginBox').classList.toggle('hide',t!='login');$('signupBox').classList.toggle('hide',t!='signup');
+$('loginTab').classList.toggle('active',t=='login');$('signupTab').classList.toggle('active',t=='signup')}
+function showSignup(r,b){document.querySelectorAll('.suBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+$('suParent').classList.toggle('hide',r!='Parent');$('suAdmin').classList.toggle('hide',r!='Admin');
+$('suTeacher').classList.toggle('hide',r!='Teacher');$('suDriver').classList.toggle('hide',r!='Driver')}
+async function forgotPassword(){let raw=$('loginEmail').value.trim();if(!raw)return alert('Enter email/phone first');
+let id=raw.includes('@')?raw:normalizePhone(raw)+'@myschoolgh.app';
+try{await window.fbResetPassword(id);alert('✅ Reset email sent to '+id)}catch(e){alert(e.message)}}
+async function adminSignup(){try{let email=$('suAdminEmail').value.trim();
+await window.fbSignup(email,$('suAdminPassword').value);
+let code='TCH-'+Math.floor(1000+Math.random()*9000),dcode='DRV-'+Math.floor(1000+Math.random()*9000);
+let school={name:$('suSchoolName').value,adminName:$('suAdminName').value,adminEmail:email,students:+$('suAdminStudents').value||0,teacherCode:code,driverCode:dcode,status:'Trial'};
+school.id=await window.fbCreateSchool(school);currentSchool=school;teacherRequests=[];
+window.currentSchoolId=school.id;window.currentSchoolName=school.name;userRole='Admin';await loadAll();
+alert('🎉 '+code+' '+dcode);enterApp()}catch(e){alert(e.message)}}
+async function teacherSignup(){try{let email=$('suTeacherEmail').value.trim();
+await window.fbSignup(email,$('suTeacherPassword').value);
+let school=await window.fbFindSchoolByCode($('suTeacherCode').value.trim());if(!school)return alert('🚫 Wrong code');
+await window.fbSaveTeacherRequest({name:$('suTeacherName').value,email,schoolId:school.id,schoolName:school.name,type:'Teacher'});
+alert('✅');location.reload()}catch(e){alert(e.message)}}
+async function driverSignup(){try{let email=$('suDriverEmail').value.trim();
+await window.fbSignup(email,$('suDriverPassword').value);
+let school=await window.fbFindSchoolByDriverCode($('suDriverCode').value.trim());if(!school)return alert('🚫 Wrong code');
+await window.fbSaveTeacherRequest({name:$('suDriverName').value,email,schoolId:school.id,schoolName:school.name,type:'Driver'});
+alert('✅');location.reload()}catch(e){alert(e.message)}}
+function applyParentFound(f){window.currentSchoolId=f.schoolId;window.currentSchoolName=f.schoolName;
+window.myChildrenData=f.children;window.myChildData=f.children[0];currentSchool={id:f.schoolId,name:f.schoolName}}
+async function checkSignup(){let f=await window.fbFindStudentByPhone(normalizePhone($('signupPhone').value));
+if(!f){$('signupMsg').innerHTML='<div class="error">🚫 Not registered</div>';return}
+applyParentFound(f);$('signupMsg').innerHTML=`<div class="success">✅ ${f.children.map(c=>c.name).join(', ')}</div>`;
+$('otpBox').classList.remove('hide')}
+async function loadAll(){let cls=userRole=='Teacher'?myClass():userRole=='Parent'?myChild().cls:'Class 4';
+await window.fbLoadStudents();await window.fbLoadResults(cls);await window.fbLoadHomework(cls);
+await window.fbLoadAttendance(cls);await window.fbLoadFees();await window.fbLoadSubscription();
+await window.fbLoadPickup();await window.fbLoadSchoolSettings();await window.fbLoadAnnouncements();await window.fbLoadBusLocation()}
+async function verifyOtp(){if($('otpInput').value!='1234')return alert('Wrong OTP');
+try{await window.fbSignup(normalizePhone($('signupPhone').value)+'@myschoolgh.app',$('signupPassword').value);
+userRole='Parent';await loadAll();enterApp()}catch(e){alert(e.message)}}
+function enterApp(){$('login').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');page('home')}
+function pickupData(){return window.cloudPickup||{name:'Visitor',child:myChild().name,status:'Waiting'}}
+async function sendPickup(){try{await window.fbSavePickup({name:$('visitorName').value,child:$('pickupChild').value,status:'Waiting',photo:localStorage.getItem('visitorPhoto')||''});
+alert('📸 Sent');page('gate')}catch(e){alert(e.message)}}
+async function decidePickup(d){let data=pickupData();data.status=d;
+try{await window.fbSavePickup(data);alert(d);page('home')}catch(e){alert(e.message)}}
+function pickupPage(){let d=pickupData(),s=schoolSettings();
+return head('⚠️ Pickup',s.name)+`<div class="wrap"><div class="alertCard">
+<div class="visitorPhoto">${d.photo?`<img src="${d.photo}">`:'👨🏾'}</div>
+<div class="row"><span>Name</span><b>${d.name}</b></div><div class="row"><span>Child</span><b>${d.child}</b></div>
+<button class="greenBtn" onclick="decidePickup('Allowed')">✅ ALLOW</button>
+<button class="denyBtn" onclick="decidePickup('Denied')">🚫 DENY</button>
+<div class="btnRow"><a class="officeBtn" href="tel:${telLink(s.office)}">📞 Office</a>
+<a class="gateBtn" href="tel:${telLink(s.gate)}">🛡️ Gate</a>
+<a class="waBtn" href="${waLink(s.whatsapp||s.office)}" target="_blank">💬 WhatsApp</a></div></div></div>`}
+function gatePage(){let d=pickupData(),l=studentsData().filter(s=>s.cls==myClass());
+return head('📸 Gate',myClass())+`<div class="wrap"><div class="card">${classSelector()}
+${uploadBox('Visitor','visitorPhoto','👨🏾')}
+<select id="pickupChild">${studentNames().map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="visitorName" placeholder="Visitor"><button class="yellow" onclick="sendPickup()">📩 Send</button></div>
+<div class="card">${d.name} for ${d.child}: <b>${d.status}</b></div>
+<div class="card"><h3>📞 Parents</h3>${l.map(s=>`<div class="row"><span><b>${s.name}</b><br><small>${s.parent}</small></span>
+<span><a href="tel:${telLink(s.phone)}" style="text-decoration:none">📞</a>
+<a href="${waLink(s.phone)}" target="_blank" style="text-decoration:none">💬</a></span></div>`).join('')}</div></div>`}
+function getPaid(){return window.cloudFees?window.cloudFees.paid:0}
+function payments(){return window.cloudFees?window.cloudFees.payments:[]}
+function owed(){return Math.max(0,totalFees()-getPaid())}
+function payRow(label,number,name,style){if(!number)return'';
+return `<div class="network"><div class="netLogo" style="${style}">${label}</div>
+<div style="flex:1"><b>${number}</b><br><small>${name||''}</small></div>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('${number}');alert('Copied')">📋</button></div>`}
+function schoolMomoCard(){let s=schoolSettings();
+if(!s.momo&&!s.telecel&&!s.at&&!s.bankAccount)return'';
+return `<div class="card"><h3>💳 Pay GH₵${owed()} - ${myChild().name}</h3>
+${payRow('MTN',s.momo,s.momoName,'background:#ffc107')}
+${payRow('Telecel',s.telecel,s.momoName,'background:#e11d48;color:#fff')}
+${payRow('AT',s.at,s.momoName,'background:#2563eb;color:#fff')}
+${s.bankAccount?`<div class="network"><div class="netLogo" style="background:#dcfce7">🏦</div>
+<div style="flex:1"><b>${s.bankName}</b><br>${s.bankAccount}<br><small>${s.bankAccountName}</small></div>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText('${s.bankAccount}');alert('Copied')">📋</button></div>`:''}
+<input id="payAmt" type="number" placeholder="Amount"><input id="payRef" placeholder="Reference">
+<select id="payNet"><option>MTN MoMo</option><option>Telecel Cash</option><option>AT Money</option><option>Bank Transfer</option></select>
+<button class="greenBtn" onclick="submitFeePayment()">✅ I Have Paid</button></div>`}
+async function submitFeePayment(){let ref=$('payRef').value.trim(),amt=+$('payAmt').value;
+if(!ref||!amt)return alert('Enter amount/reference');
+try{await window.fbSavePaymentRequest({student:myChild().name,cls:myChild().cls,parent:myChild().parent,phone:myChild().phone,amt,net:$('payNet').value,ref,status:'Pending'});
+alert('✅ Sent to Admin');page('fees')}catch(e){alert(e.message)}}
+async function loadAdminFees(){window.paymentRequests=await window.fbLoadPaymentRequests();
+window.allFees=await window.fbLoadAllFees();page('fees')}
+async function approvePayment(i){let r=window.paymentRequests[i];
+try{let f=await window.fbLoadFeesForStudent(r.student),l=f.payments.slice();
+l.unshift({amt:r.amt,net:r.net,ref:r.ref,status:'Approved'});
+await window.fbSaveFeesForStudent(r.student,f.paid+r.amt,l);
+await window.fbUpdatePaymentRequest(r.id,{status:'Approved'});alert('✅');loadAdminFees()}catch(e){alert(e.message)}}
+async function rejectPayment(i){try{await window.fbUpdatePaymentRequest(window.paymentRequests[i].id,{status:'Rejected'});loadAdminFees()}catch(e){alert(e.message)}}
+async function recordCashPayment(){let name=$('cashStudent').value,amt=+$('cashAmt').value;
+if(!amt)return alert('Enter amount');
+try{let f=await window.fbLoadFeesForStudent(name),l=f.payments.slice();
+l.unshift({amt,net:'Cash',ref:'CASH'+Date.now(),status:'Approved'});
+await window.fbSaveFeesForStudent(name,f.paid+amt,l);alert('✅ Recorded');loadAdminFees()}catch(e){alert(e.message)}}
+function setRole(b,r){userRole=r;document.querySelectorAll('.roleBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+async function login(){try{let raw=$('loginEmail').value.trim(),id=raw;
+if(!id.includes('@'))id=normalizePhone(id)+'@myschoolgh.app';
+await window.fbLogin(id,$('loginPassword').value);
+if(userRole=='Admin'){currentSchool=await window.fbFindSchoolByAdmin(id);
+if(currentSchool){window.currentSchoolId=currentSchool.id;window.currentSchoolName=currentSchool.name;
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id)}}
+if(userRole=='Teacher'||userRole=='Driver'){teacherProfile=await window.fbFindTeacherByEmail(id);
+if(teacherProfile&&teacherProfile.status!='Approved')return alert('⏳ Waiting approval');
+if(teacherProfile){currentSchool={id:teacherProfile.schoolId,name:teacherProfile.schoolName};
+window.currentSchoolId=teacherProfile.schoolId;window.currentSchoolName=teacherProfile.schoolName;selectedClass=null}}
+if(userRole=='Parent'){let f=await window.fbFindStudentByPhone(normalizePhone(raw));
+if(!f)return alert('🚫 Child not found');applyParentFound(f)}
+await loadAll();enterApp()}catch(e){alert('Login failed: '+e.message)}}
+function previewPhoto(i,k){let f=i.files[0];if(!f)return;let img=new Image(),r=new FileReader();
+r.onload=e=>{img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,700/img.width);
+canvas.width=img.width*scale;canvas.height=img.height*scale;
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+let data=canvas.toDataURL('image/jpeg',.7);localStorage.setItem(k,data);
+$('photoPreview').innerHTML=`<img src="${data}">`};img.src=e.target.result};r.readAsDataURL(f)}
+function uploadBox(l,k,e){let s=localStorage.getItem(k);
+return `<div class="upload"><div class="avatar" id="photoPreview">${s?`<img src="${s}">`:e}</div>
+<label class="main" style="display:block;padding:13px;border-radius:14px">📷 ${l}
+<input type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(this,'${k}')"></label></div>`}
+function profileInfo(){return{Parent:[myChild().parent,'👩🏾'],Teacher:[teacherProfile?teacherProfile.name:'Teacher','👨🏾‍🏫'],Admin:['Admin','👩🏾‍💼'],Driver:[teacherProfile?teacherProfile.name:'Driver','👨🏾'],Super:['Super','👑']}[userRole]}
+function notificationsList(){let items=[],hw=homeworkData()[0],d=pickupData(),ann=announcements()[0],bus=window.cloudBusLocation;
+if(ann)items.push(['📢',ann.title,ann.msg,'home']);
+if(userRole=='Parent'){
+if(d.status=='Waiting'&&d.child==myChild().name)items.push(['⚠️','Pickup',d.name,'pickup']);
+if(hw)items.push(['📚','Homework',hw.subject+': '+hw.title,'homework']);
+if(Object.values(window.cloudResults||{}).some(x=>x.status=='published'))items.push(['📊','Results','Published','results']);
+if(owed()>0)items.push(['💳','Fees owed','GH₵'+owed(),'fees']);
+if(bus&&bus.status)items.push(['🚌','Bus',bus.status,'bus'])}
+if(userRole=='Admin'){
+let pending=teacherRequests.filter(t=>t.status=='Pending').length;
+if(pending)items.push(['👨‍🏫','Requests',pending+' pending','teachers']);
+let pay=(window.paymentRequests||[]).filter(r=>r.status=='Pending').length;
+if(pay)items.push(['💰','Payments',pay+' pending','fees'])}
+if(userRole=='Teacher')items.push(['📸','Pickup',d.name+' '+d.status,'gate']);
+return items}
+function head(t,s){let n=notificationsList().length;
+return `<div class="head"><div class="top"><div><b>🛡️ MySchool GH</b><br><small>${userRole}</small></div>
+<div style="display:flex;gap:8px"><div class="bell" onclick="page('notifications')">🔔${n?`<span class="dot">${n}</span>`:''}</div>
+<div class="bell" onclick="page('profile')">${profileInfo()[1]}</div></div></div><h1>${t}</h1><p>${s}</p></div>`}
+function child(){let c=myChild();
+return `<div class="card child"><div class="avatar">${c.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+<div><b>${c.name}</b> <span class="pill">${c.cls}</span><br><small>🚌 ${c.bus}</small></div></div>`}
+function nav(){let items=userRole=='Super'?[['home','👑','Dashboard'],['more','👥','Schools'],['fees','👛','Subscriptions'],['settings','⚙️','Settings']]
+:userRole=='Driver'?[['home','🚌','Trip'],['bus','📍','GPS'],['arrived','🏁','At Stop'],['more','👥','Students']]
+:userRole=='Teacher'?[['home','📋','Attendance'],['gate','📸','Gate'],['results','📊','Results'],['more','📚','Homework']]
+:userRole=='Admin'?[['home','📋','Dashboard'],['students','🎒','Students'],['teachers','👨‍🏫','Teachers'],['subscription','👑','Subscription']]
+:[['home','🏠','Home'],['homework','📚','Homework'],['results','📊','Results'],['bus','🚌','Bus']];
+$('nav').innerHTML=items.map(i=>`<button class="${cur==i[0]?'on':''}" onclick="page('${i[0]}')">${i[1]}<br>${i[2]}</button>`).join('')}
+function mark(b,s){b.parentElement.querySelectorAll('button').forEach(x=>x.className='');b.className=s.toLowerCase()+'Btn'}
+function feesPage(){return head('Fees','Term 2')+`<div class="wrap">${childTabs()}${child()}
+<div class="blue"><div class="cols"><div><div class="big">GH₵${totalFees()}</div>Total</div>
+<div><div class="big">GH₵${getPaid()}</div>Paid</div><div><div class="big">GH₵${owed()}</div>Owed</div></div>
+<div class="bar"><i style="width:${totalFees()?getPaid()/totalFees()*100:0}%"></i></div></div>
+${schoolMomoCard()}
+<div class="card"><h3>Receipts</h3>${payments().map(p=>`<div class="row"><span>${p.net}<br><small>${p.ref}</small></span><span class="green">GH₵${p.amt} ✓</span></div>`).join('')||'None'}
+<button class="outlineBtn" onclick="window.print()">🖨️ Print Receipt</button></div></div>`}
+function startGPS(){if(!navigator.geolocation)return alert('GPS not supported');
+alert('📍 Sharing live location. Keep app open.');
+gpsWatch=navigator.geolocation.watchPosition(async pos=>{
+await window.fbSaveBusLocation({lat:pos.coords.latitude,lng:pos.coords.longitude,
+bus:teacherProfile?teacherProfile.bus:'Bus',driver:teacherProfile?teacherProfile.name:'Driver',
+status:'On the way',time:new Date().toLocaleTimeString()});page('bus')},
+e=>alert('GPS error: '+e.message),{enableHighAccuracy:true})}
+function stopGPS(){if(gpsWatch)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;alert('GPS stopped')}
+async function busArrived(){let b=window.cloudBusLocation||{};
+try{await window.fbSaveBusLocation({...b,status:'Arrived at stop',time:new Date().toLocaleTimeString()});
+alert('🏁 Parents notified in app');page('bus')}catch(e){alert(e.message)}}
+async function refreshBus(){await window.fbLoadBusLocation();page('bus')}
+function busPage(mode){let s=schoolSettings(),b=window.cloudBusLocation;
+return head('Live Bus',myChild().bus||'Bus')+`<div class="wrap">
+<div class="blue"><span class="live">● ${b?'LIVE GPS':'NO GPS YET'}</span>
+<div class="big">${b?b.status:'Driver not sharing'}</div><p>${b?b.bus+' • '+b.driver+' • '+b.time:''}</p></div>
+<div class="map">🚌</div>
+${b&&b.lat?`<a class="main" style="display:block;text-align:center;text-decoration:none;padding:15px;border-radius:15px" target="_blank" href="https://www.google.com/maps?q=${b.lat},${b.lng}">📍 Open Live Location in Google Maps</a>`:''}
+<button class="outlineBtn" onclick="refreshBus()">🔄 Refresh Location</button>
+<div class="card"><div class="btnRow">
+<a class="callBtn" href="tel:${telLink(s.driverPhone)}">📞 Driver</a>
+<a class="waBtn" href="${waLink(s.driverPhone)}" target="_blank">💬 WhatsApp</a>
+<a class="officeBtn" href="tel:${telLink(s.office)}">📞 Office</a></div></div>
+${mode=='driver'?`<button class="greenBtn" onclick="startGPS()">📍 Start Sharing GPS</button>
+<button class="redBtn" onclick="stopGPS()">Stop GPS</button>
+<button class="yellow" onclick="busArrived()">🏁 Arrived at Stop</button>`:''}</div>`}
+function driverStudentsPage(){let bus=teacherProfile?teacherProfile.bus:'Bus 2';
+let l=studentsData().filter(s=>s.bus==bus);
+return head(bus,l.length+'')+`<div class="wrap"><div class="card">
+${l.map(s=>`<div class="row"><div class="avatar small">${s.name[0]}</div>
+<div style="flex:1"><b>${s.name}</b><br><small>${s.cls} • ${s.parent}</small></div>
+<a href="tel:${telLink(s.phone)}" style="text-decoration:none">📞</a>
+<a href="${waLink(s.phone)}" target="_blank" style="text-decoration:none">💬</a></div>`).join('')||'None'}</div></div>`}
+async function loadSuper(){window.allSchools=await window.fbLoadAllSchools();
+window.allSubscriptions=await window.fbLoadAllSubscriptions();page('more')}
+async function approveSubscription(i){let s=window.allSubscriptions[i];
+let base=s.paidUntil&&new Date(s.paidUntil)>new Date()?new Date(s.paidUntil):new Date();
+try{await window.fbApproveSubscription(s.id,new Date(base.getTime()+30*86400000).toISOString());
+alert('✅ Activated 1 month');loadSuper()}catch(e){alert(e.message)}}
+function page(p){cur=p;nav();window.scrollTo(0,0);let c=$('content');
+if((userRole=='Teacher'||userRole=='Admin')&&subLocked()&&p!='subscription'&&p!='profile'){
+c.innerHTML=head('🔒 Locked','')+`<div class="wrap"><div class="card"><button class="yellow" onclick="page('subscription')">Pay Subscription</button></div></div>`;return}
+if(p=='students'){c.innerHTML=studentsPage();return}
+if(p=='teachers'){c.innerHTML=teachersPage();return}
+if(p=='drivers'){c.innerHTML=driversPage();return}
+if(p=='subscription'){c.innerHTML=subscriptionPage();return}
+if(p=='notifications'){let items=notificationsList();
+c.innerHTML=head('Notifications',items.length+'')+`<div class="wrap"><div class="card">
+${items.map(x=>`<div class="notif unread" onclick="page('${x[3]}')">${x[0]} <b>${x[1]}</b><br><small>${x[2]}</small></div>`).join('')||'None'}</div></div>`;return}
+if(p=='profile'){let info=profileInfo(),photo=localStorage.getItem('profilePhoto');
+c.innerHTML=head('Profile',userRole)+`<div class="wrap"><div class="card" style="text-align:center">
+<div class="avatar large">${photo?`<img src="${photo}">`:info[1]}</div><h2>${info[0]}</h2>
+<p>${currentSchool?currentSchool.name:''}</p></div>${uploadBox('Photo','profilePhoto',info[1])}
+<button class="outlineBtn" onclick="installApp()">📲 Install</button>
+<button class="redBtn" onclick="location.reload()">🚪 Logout</button></div>`;return}
+if(p=='settings'&&userRole!='Super'){c.innerHTML=settingsPage();return}
+if(p=='pickup'){c.innerHTML=pickupPage();return}
+if(p=='gate'){c.innerHTML=gatePage();return}
+if(p=='homework'){c.innerHTML=parentHomeworkPage();return}
+if(p=='monitor'){let d=pickupData();c.innerHTML=head('Pickup','')+`<div class="wrap"><div class="card">${d.name} for ${d.child}: <b>${d.status}</b></div></div>`;return}
+if(p=='arrived'){c.innerHTML=busPage('driver');return}
+if(p=='bus'){c.innerHTML=busPage(userRole=='Driver'?'driver':'parent');return}
+if(userRole=='Driver'){if(p=='more'){c.innerHTML=driverStudentsPage();return}
+let bus=(teacherProfile&&teacherProfile.bus)||'Bus 2';
+c.innerHTML=head(bus,teacherProfile?teacherProfile.schoolName:'')+`<div class="wrap">
+<div class="blue"><div class="big">${studentsData().filter(s=>s.bus==bus).length} Students</div></div>
+<button class="greenBtn" onclick="page('bus')">📍 GPS / Trip</button>
+<button class="main" onclick="page('more')">👥 Students / Call</button></div>`;return}
+if(userRole=='Super'){
+if(p=='settings'){c.innerHTML=head('Owner','')+`<div class="wrap"><div class="card"><p>Your MoMo is set in each school subscription doc. Default 0244000000 in code.</p></div></div>`;return}
+if(p=='more'||p=='fees'){let schools=window.allSchools||[],subs=window.allSubscriptions||[];
+c.innerHTML=head('Schools & Subscriptions','')+`<div class="wrap">
+<button class="main" onclick="loadSuper()">🔄 Load All</button>
+<div class="card"><h3>🏫 Schools (${schools.length})</h3>
+${schools.map(x=>`<div class="row"><span><b>${x.name}</b><br><small>${x.adminEmail} • ${x.students} students</small></span><b>GH₵${subPrice(x.students)}</b></div>`).join('')||'Tap Load'}</div>
+<div class="card"><h3>👑 Subscription Payments</h3>
+${subs.map((s,i)=>`<div class="card"><b>${s.school||s.id}</b><br>Status ${s.status||'Trial'}<br>
+Ref ${s.paymentRef||'-'}<br>Paid until ${s.paidUntil?new Date(s.paidUntil).toLocaleDateString():'-'}
+<button class="greenBtn" onclick="approveSubscription(${i})">✅ Approve 1 Month</button></div>`).join('')||'None'}</div></div>`;return}
+c.innerHTML=head('Super Admin','Owner')+`<div class="wrap">
+<button class="main" onclick="loadSuper()">👥 Schools + Subscriptions</button></div>`;return}
+if(userRole=='Admin'){
+if(p=='fees'){let reqs=window.paymentRequests||[],fees=window.allFees||[];
+c.innerHTML=head('Fees','Admin')+`<div class="wrap">
+<button class="main" onclick="loadAdminFees()">🔄 Load Payments + Balances</button>
+<div class="card"><h3>⏳ Pending</h3>
+${reqs.filter(r=>r.status=='Pending').map(r=>{let i=reqs.indexOf(r);
+return `<div class="card"><b>${r.student}</b> ${r.cls}<br>${r.parent} <a href="tel:${telLink(r.phone)}">📞</a>
+<br><b>GH₵${r.amt}</b> ${r.net} Ref ${r.ref}
+<button class="greenBtn" onclick="approvePayment(${i})">✅ Approve</button>
+<button class="redBtn" onclick="rejectPayment(${i})">🚫 Reject</button></div>`}).join('')||'None'}</div>
+<div class="card"><h3>💵 Record Cash</h3>
+<select id="cashStudent">${studentNames().map(n=>`<option>${n}</option>`).join('')}</select>
+<input id="cashAmt" type="number" placeholder="Amount">
+<button class="greenBtn" onclick="recordCashPayment()">Record ✅</button></div>
+<div class="card"><h3>Balances</h3>
+${studentsData().map(s=>{let f=fees.find(x=>x.student==s.name),paid=f?f.paid:0;
+return `<div class="row"><span><b>${s.name}</b><br><small>${s.cls}</small></span>
+<span>Paid GH₵${paid}<br><b>Owed GH₵${Math.max(0,(s.fees||1000)-paid)}</b></span></div>`}).join('')}</div></div>`;return}
+let d=pickupData(),pending=teacherRequests.filter(t=>t.status=='Pending').length;
+c.innerHTML=head('Admin',currentSchool?currentSchool.name:'')+`<div class="wrap">
+<div class="card"><b>👨‍🏫 ${currentSchool?currentSchool.teacherCode:'-'}</b><br><b>🚌 ${currentSchool?(currentSchool.driverCode||'Old'):'-'}</b></div>
+<div class="alertCard" onclick="page('subscription')">${subLabel()}</div>
+<div class="grid"><div class="stat" onclick="page('students')"><div class="big">${studentsData().length}</div>Students</div>
+<div class="stat" onclick="page('teachers')"><div class="big">${pending}</div>Pending</div></div>
+<div class="card"><h3>📢 Announcement to Parents</h3>
+<input id="annTitle" placeholder="Title"><textarea id="annMsg" placeholder="Message"></textarea>
+<button class="main" onclick="postAnnouncement()">Send 📢</button>
+${announcements().slice(0,3).map(a=>`<div class="row"><span><b>${a.title}</b><br><small>${a.msg}</small></span><small>${a.date}</small></div>`).join('')}</div>
+<div class="alertCard" onclick="page('monitor')">👀 Pickup ${d.name} ${d.status}</div>
+<button class="main" onclick="page('teachers')">👨‍🏫 Teachers</button>
+<button class="main" onclick="page('drivers')">🚌 Drivers</button>
+<button class="main" onclick="page('students')">🎒 Students</button>
+<button class="main" onclick="page('fees')">💰 Fees</button>
+<button class="main" onclick="page('settings')">⚙️ Settings</button></div>`;return}
+if(userRole=='Teacher'){
+if(p=='results'){c.innerHTML=teacherResultsPage();return}
+if(p=='more'){c.innerHTML=teacherHomeworkPage();return}
+let d=pickupData(),att=attendanceData(),l=studentsData().filter(s=>s.cls==myClass());
+c.innerHTML=head(myClass(),teacherProfile?teacherProfile.name:'')+`<div class="wrap">${classSelector()}
+<div class="card">${subLabel()} • ${new Date().toLocaleDateString()}</div>
+<div class="alertCard" onclick="page('gate')">📸 Pickup ${d.name} ${d.status}</div>
+<div class="grid"><div class="stat" onclick="page('results')"><div class="big">📊</div>Results</div>
+<div class="stat" onclick="page('more')"><div class="big">📚</div>Homework</div></div>
+<div class="card"><h3>Attendance ${myClass()}</h3>
+${l.map(s=>`<div class="row attRow" data-name="${s.name}"><b>${s.name}</b><div class="att">
+${['Present','Absent','Late'].map(x=>`<button data-s="${x}" class="${(att[s.name]||'Present')==x?x.toLowerCase()+'Btn':''}" onclick="mark(this,'${x}')">${x}</button>`).join(' ')}</div></div>`).join('')||'None'}</div>
+<button class="main" onclick="saveAttendance()">Save ✅</button></div>`;return}
+if(p=='fees'){c.innerHTML=feesPage();return}
+if(p=='results'){c.innerHTML=parentResultsPage();return}
+let d=pickupData(),hw=homeworkData()[0],att=attendanceData()[myChild().name]||'Not marked',s=schoolSettings(),ann=announcements()[0];
+c.innerHTML=head(currentSchool?currentSchool.name:'My School','')+`<div class="wrap">
+<p><b>👋 ${myChild().parent}</b></p>${childTabs()}${child()}
+${ann?`<div class="alertCard">📢 <b>${ann.title}</b><br>${ann.msg}</div>`:''}
+<div class="card"><b>Attendance: ${att}</b></div>
+<div class="alertCard" onclick="page('pickup')">⚠️ Pickup ${d.name} for ${d.child}</div>
+<div class="card" onclick="page('homework')">📚 ${hw?hw.subject+': '+hw.title:'No homework'}</div>
+<div class="blue"><small>Owed</small><div class="row" style="border:0"><span class="big">GH₵${owed()}</span>
+<button class="yellow" style="width:auto" onclick="page('fees')">Fees</button></div></div>
+<div class="card"><b>📞 Contact</b><div class="btnRow">
+<a class="officeBtn" href="tel:${telLink(s.office)}">Office</a>
+<a class="gateBtn" href="tel:${telLink(s.gate)}">Gate</a>
+<a class="callBtn" href="tel:${telLink(s.driverPhone)}">Driver</a>
+<a class="waBtn" href="${waLink(s.whatsapp||s.office)}" target="_blank">WhatsApp</a></div></div>
+${schoolMomoCard()}
+<div class="quick"><div onclick="page('homework')"><span>📚</span>Homework</div>
+<div onclick="page('results')"><span>📊</span>Results</div><div onclick="page('bus')"><span>🚌</span>Bus GPS</div>
+<div onclick="page('fees')"><span>🧾</span>Fees</div></div></div>`;
+}
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,serverTimestamp,collection,addDoc,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAUW_rh8i0ooozMA0r3ytT3OOLcxq4TKGk",authDomain:"my-school-gh.firebaseapp.com",projectId:"my-school-gh",storageBucket:"my-school-gh.firebasestorage.app",messagingSenderId:"55882318848",appId:"1:55882318848:web:4a547059980b98ac1544e5"});
+const auth=getAuth(app),db=getFirestore(app);
+window.cloudResults={};window.cloudHomework=[];window.cloudAttendance={};window.cloudFees=null;
+window.cloudSubscription=null;window.cloudStudents=[];window.cloudPickup=null;window.cloudSchoolSettings=null;
+window.cloudAnnouncements=[];window.cloudBusLocation=null;
+window.currentSchoolId=null;window.currentSchoolName='';window.myChildData=null;window.myChildrenData=[];
+window.paymentRequests=[];window.allFees=[];
+window.schoolDocId=()=>window.currentSchoolId||'BrightFuture';
+window.classDocId=cls=>window.schoolDocId()+'_'+(cls||'Class 4').replace(/\s/g,'');
+window.todayId=()=>new Date().toISOString().slice(0,10);
+window.fbLogin=(e,p)=>signInWithEmailAndPassword(auth,e,p);
+window.fbSignup=(e,p)=>createUserWithEmailAndPassword(auth,e,p);
+window.fbResetPassword=e=>sendPasswordResetEmail(auth,e);
+window.fbCreateSchool=async d=>{let r=await addDoc(collection(db,'schools'),{...d,createdAt:serverTimestamp()});return r.id};
+window.fbLoadAllSchools=async()=>{let s=await getDocs(collection(db,'schools'));return s.docs.map(d=>({id:d.id,...d.data()}))};
+window.fbFindSchoolByCode=async code=>{let s=await getDocs(query(collection(db,'schools'),where('teacherCode','==',code)));return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbFindSchoolByDriverCode=async code=>{let s=await getDocs(query(collection(db,'schools'),where('driverCode','==',code)));return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbFindSchoolByAdmin=async email=>{let s=await getDocs(query(collection(db,'schools'),where('adminEmail','==',email)));return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbSaveTeacherRequest=async d=>{await addDoc(collection(db,'teacherRequests'),{...d,status:'Pending',createdAt:serverTimestamp()})};
+window.fbLoadTeacherRequests=async id=>{let s=await getDocs(query(collection(db,'teacherRequests'),where('schoolId','==',id)));return s.docs.map(d=>({id:d.id,...d.data()}))};
+window.fbFindTeacherByEmail=async email=>{let s=await getDocs(query(collection(db,'teacherRequests'),where('email','==',email)));return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbUpdateTeacher=async(id,d)=>{await updateDoc(doc(db,'teacherRequests',id),d)};
+window.fbLoadStudents=async()=>{let s=await getDoc(doc(db,'students',window.schoolDocId()));window.cloudStudents=s.exists()?(s.data().items||[]):[]};
+window.fbSaveStudents=async items=>{window.cloudStudents=items;
+await setDoc(doc(db,'students',window.schoolDocId()),{schoolId:window.schoolDocId(),schoolName:window.currentSchoolName||'',items,phones:items.map(x=>x.phone),updatedAt:serverTimestamp()},{merge:true})};
+window.fbFindStudentByPhone=async phone=>{
+let s=await getDocs(query(collection(db,'students'),where('phones','array-contains',phone)));
+if(s.empty)return null;let items=s.docs[0].data().items||[];
+return{schoolId:s.docs[0].id,schoolName:s.docs[0].data().schoolName||'My School',children:items.filter(x=>x.phone==phone)}};
+window.fbLoadResults=async cls=>{let s=await getDoc(doc(db,'results',window.classDocId(cls)+'_Term2'));window.cloudResults=s.exists()?(s.data().subjects||{}):{}};
+window.fbSaveSubject=async(cls,subject,scores,status)=>{window.cloudResults[subject]={scores,status};
+await setDoc(doc(db,'results',window.classDocId(cls)+'_Term2'),{schoolId:window.schoolDocId(),cls,subjects:window.cloudResults,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadHomework=async cls=>{let s=await getDoc(doc(db,'homework',window.classDocId(cls)));window.cloudHomework=s.exists()?(s.data().items||[]):[]};
+window.fbSaveHomework=async(cls,items)=>{window.cloudHomework=items;
+await setDoc(doc(db,'homework',window.classDocId(cls)),{schoolId:window.schoolDocId(),cls,items,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadAttendance=async cls=>{let s=await getDoc(doc(db,'attendance',window.classDocId(cls)+'_'+window.todayId()));window.cloudAttendance=s.exists()?(s.data().students||{}):{}};
+window.fbSaveAttendance=async(cls,students)=>{window.cloudAttendance=students;
+await setDoc(doc(db,'attendance',window.classDocId(cls)+'_'+window.todayId()),{schoolId:window.schoolDocId(),cls,date:window.todayId(),students,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadFees=async()=>{let name=(window.myChildData?window.myChildData.name:'Student').replace(/\s/g,'');
+let s=await getDoc(doc(db,'fees',window.schoolDocId()+'_'+name+'_Term2'));
+window.cloudFees=s.exists()?{paid:s.data().paid||0,payments:s.data().payments||[]}:null};
+window.fbLoadFeesForStudent=async name=>{let s=await getDoc(doc(db,'fees',window.schoolDocId()+'_'+name.replace(/\s/g,'')+'_Term2'));
+return s.exists()?{paid:s.data().paid||0,payments:s.data().payments||[]}:{paid:0,payments:[]}};
+window.fbSaveFeesForStudent=async(name,paid,payments)=>{
+await setDoc(doc(db,'fees',window.schoolDocId()+'_'+name.replace(/\s/g,'')+'_Term2'),
+{schoolId:window.schoolDocId(),student:name,paid,payments,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadAllFees=async()=>{let s=await getDocs(query(collection(db,'fees'),where('schoolId','==',window.schoolDocId())));
+return s.docs.map(d=>d.data())};
+window.fbSavePaymentRequest=async d=>{await addDoc(collection(db,'paymentRequests'),{...d,schoolId:window.schoolDocId(),createdAt:serverTimestamp()})};
+window.fbLoadPaymentRequests=async()=>{let s=await getDocs(query(collection(db,'paymentRequests'),where('schoolId','==',window.schoolDocId())));
+return s.docs.map(d=>({id:d.id,...d.data()}))};
+window.fbUpdatePaymentRequest=async(id,d)=>{await updateDoc(doc(db,'paymentRequests',id),d)};
+window.fbLoadSubscription=async()=>{let s=await getDoc(doc(db,'subscription',window.schoolDocId()));window.cloudSubscription=s.exists()?s.data():null};
+window.fbSaveSubscription=async d=>{window.cloudSubscription=d;
+await setDoc(doc(db,'subscription',window.schoolDocId()),{...d,schoolId:window.schoolDocId(),updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadAllSubscriptions=async()=>{let s=await getDocs(collection(db,'subscription'));return s.docs.map(d=>({id:d.id,...d.data()}))};
+window.fbApproveSubscription=async(id,paidUntil)=>{await setDoc(doc(db,'subscription',id),{paidUntil,status:'Paid',paymentRef:''},{merge:true})};
+window.fbLoadPickup=async()=>{let s=await getDoc(doc(db,'pickup',window.schoolDocId()));window.cloudPickup=s.exists()?s.data():null};
+window.fbSavePickup=async d=>{window.cloudPickup=d;
+await setDoc(doc(db,'pickup',window.schoolDocId()),{...d,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadSchoolSettings=async()=>{let s=await getDoc(doc(db,'schoolSettings',window.schoolDocId()));window.cloudSchoolSettings=s.exists()?s.data():null};
+window.fbSaveSchoolSettings=async d=>{window.cloudSchoolSettings=d;
+await setDoc(doc(db,'schoolSettings',window.schoolDocId()),{...d,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadAnnouncements=async()=>{let s=await getDoc(doc(db,'announcements',window.schoolDocId()));window.cloudAnnouncements=s.exists()?(s.data().items||[]):[]};
+window.fbSaveAnnouncements=async items=>{window.cloudAnnouncements=items;
+await setDoc(doc(db,'announcements',window.schoolDocId()),{schoolId:window.schoolDocId(),items,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadBusLocation=async()=>{let s=await getDoc(doc(db,'busLocation',window.schoolDocId()));window.cloudBusLocation=s.exists()?s.data():null};
+window.fbSaveBusLocation=async d=>{window.cloudBusLocation=d;
+await setDoc(doc(db,'busLocation',window.schoolDocId()),{...d,schoolId:window.schoolDocId(),updatedAt:serverTimestamp()},{merge:true})};
+</script></body></html>
