@@ -670,7 +670,7 @@ window.fbSaveBusLocation=async d=>{window.cloudBusLocation=d;
 await setDoc(doc(db,'busLocation',window.schoolDocId()),{...d,schoolId:window.schoolDocId(),updatedAt:serverTimestamp()},{merge:true})};
 </script><script type="module" src="push.js"></script>
 <script>
-function isTeacherUser(){return typeof teacherProfile!=='undefined'&&teacherProfile&&userRole=='Teacher'}
+function isTeacherUser(){return typeof teacherProfile!=='undefined'&&!!teacherProfile&&String(userRole).toLowerCase().includes('teach')}
 function canSeeFees(){return !isTeacherUser()||!!teacherProfile.feeReminders}
 const _studentsPage=studentsPage;
 studentsPage=function(){
