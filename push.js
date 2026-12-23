@@ -2,7 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, onMessage } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
-const app = initializeApp({apiKey:"AIzaSyAUW_rh8i0ooozMA0r3ytT3OOLcxq4TKGk",authDomain:"my-school-gh.firebaseapp.com",projectId:"my-school-gh",storageBucket:"my-school-gh.firebasestorage.app",messagingSenderId:"55882318848",appId:"1:55882318848:web:4a547059980b98ac1544e5"},'pushApp');
+const app = initializeApp({apiKey:"AIzaSyAUW_rh8i0ooozMA0r3ytT3OOLcxq4TKGk",authDomain:"my-school-gh.firebaseapp.com",projectId:"my-school-gh",storageBucket:"my-school-gh.firebasestorage.app",messagingSenderId:"55882318848",appId:"1:55882318848:web:4a547059980b98ac1544e5"});
 const auth=getAuth(app); const db=getFirestore(app); const messaging=getMessaging(app);
 onMessage(messaging,p=>{alert((p.notification?.title||'MySchool GH')+'\n'+(p.notification?.body||''));});
 let currentUser=null; onAuthStateChanged(auth,u=>{currentUser=u;});
