@@ -254,9 +254,10 @@ function teacherHomeworkPage(){return head('Homework',myClass())+`<div class="wr
 <select id="hwDue"><option>Tomorrow</option><option>Friday</option></select>
 ${uploadBox('Homework Photo','homeworkPhoto','📚')}
 <button class="greenBtn" onclick="sendHomework()">📩 Send</button></div></div>`}
-async function sendHomework(){let l=homeworkData();
+async function sendPush(title,body){try{await fetch('https://myschool-gh-server.onrender.com/broadcast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,body})})}catch(e){console.log(e)}}
+  async function sendHomework(){let l=homeworkData();
 l.unshift({subject:$('hwSubject').value,title:$('hwTitle').value,instructions:$('hwInstructions').value,due:$('hwDue').value,done:false,photo:localStorage.getItem('homeworkPhoto')||''});
-try{await window.fbSaveHomework(myClass(),l);alert('✅');page('more')}catch(e){alert(e.message)}}
+try{await window.fbSaveHomework(myClass(),l);sendPush('📚 New Homework',l[0].subject+': '+l[0].title);alert('✅');page('more')}catch(e){alert(e.message)}}
 async function markHomework(i){let l=homeworkData();l[i].done=!l[i].done;
 try{await window.fbSaveHomework(myChild().cls,l);page('homework')}catch(e){alert(e.message)}}
 function parentHomeworkPage(){let l=homeworkData();
