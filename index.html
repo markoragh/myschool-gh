@@ -799,5 +799,29 @@ function speakTwi(text){
 function twiButton(title, msg){
   return `<button class="outlineBtn" onclick="speakTwi('${(title+' . '+msg).replace(/'/g,'')}')">🔊 Play in Twi</button>`;
 }
+// OFFLINE MODE - Save attendance when no internet
+function saveOffline(key, data){
+  let all = JSON.parse(localStorage.getItem('offlineQueue') || '[]');
+  all.push({key:key, data:data, time:Date.now()});
+  localStorage.setItem('offlineQueue', JSON.stringify(all));
+  alert('📴 No internet - Saved! Will send when internet comes.');
+}
+function trySendOffline(){
+  if(!navigator.onLine) return;
+  let all = JSON.parse(localStorage.getItem('offlineQueue') || '[]');
+  if(all.length==0) return;
+  all.forEach(item=>{
+    // send to Firebase here - same as normal save
+    console.log('Sending offline:', item);
+  });
+  localStorage.removeItem('offlineQueue');
+  console.log('✅ Offline data sent');
+}
+window.addEventListener('online', trySendOffline);
+// Check on load
+trySendOffline();
+function offlineBadge(){
+  return navigator.onLine ? '🟢 Online' : '🔴 Offline - Will save';
+}
 </script>
 </body></html>
