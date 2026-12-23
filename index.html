@@ -917,7 +917,21 @@ function addTwiButtons(){
   });
 }
 setInterval(addTwiButtons, 2000);
-
+// TWI FLOATING BUTTON - ALWAYS SHOWS
+setTimeout(()=>{
+  if(document.getElementById('twiFloatBtn')) return;
+  let b = document.createElement('button');
+  b.id = 'twiFloatBtn';
+  b.innerHTML = '🔊 Play in Twi';
+  b.style.cssText = 'position:fixed;bottom:90px;right:15px;z-index:9999;background:#FFD700;color:black;border:none;padding:12px 16px;border-radius:25px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3);';
+  b.onclick = ()=>{
+    window.speechSynthesis.cancel();
+    let m = new SpeechSynthesisUtterance('Maakye, Afehyia pa! Yɛma mo akwaaba. Yɛwɔ nhyiamu ɛkyena.');
+    m.lang = 'ak-GH'; m.rate = 0.9;
+    window.speechSynthesis.speak(m);
+  };
+  document.body.appendChild(b);
+}, 1500);
 
 </script>
 </body></html>
