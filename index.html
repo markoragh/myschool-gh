@@ -667,4 +667,4 @@ await setDoc(doc(db,'announcements',window.schoolDocId()),{schoolId:window.schoo
 window.fbLoadBusLocation=async()=>{let s=await getDoc(doc(db,'busLocation',window.schoolDocId()));window.cloudBusLocation=s.exists()?s.data():null};
 window.fbSaveBusLocation=async d=>{window.cloudBusLocation=d;
 await setDoc(doc(db,'busLocation',window.schoolDocId()),{...d,schoolId:window.schoolDocId(),updatedAt:serverTimestamp()},{merge:true})};
-</script></body></html>
+</script><script type="module" src="push.js"></script></body></html>
