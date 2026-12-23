@@ -670,37 +670,17 @@ window.fbSaveBusLocation=async d=>{window.cloudBusLocation=d;
 await setDoc(doc(db,'busLocation',window.schoolDocId()),{...d,schoolId:window.schoolDocId(),updatedAt:serverTimestamp()},{merge:true})};
 </script><script type="module" src="push.js"></script>
 <script>
-function isTeacherUser(){return typeof teacherProfile!=='undefined'&&!!teacherProfile&&String(userRole).toLowerCase().includes('teach')}
-function canSeeFees(){return !isTeacherUser()||!!teacherProfile.feeReminders}
-const _studentsPage=studentsPage;
-studentsPage=function(){
-if(!isTeacherUser())return _studentsPage();
-try{
-let list=S.students.map((s,i)=>({s,i})).filter(x=>teachingClasses().includes(x.s.cls));
-let classes=teachingClasses();
-return `<div class="card"><h3>👥 Students (${list.length})</h3>
-<input id="newStudentName" placeholder="Student name">
-<select id="newStudentClass">${classes.map(c=>`<option>${c}</option>`).join('')}</select>
-<input id="newParentName" placeholder="Parent name">
-<input id="newParentPhone" placeholder="Parent phone e.g. 0244...">
-<input id="newStudentBus" placeholder="Bus (optional)">
-<input id="newStudentFees" type="hidden" value="1000">
-<button class="btn" onclick="addStudent()">➕ Add Student</button></div>
-<div class="card"><h3>📥 Bulk Import</h3>
-<p class="muted">One per line: Name, Class, Parent, Phone, Bus</p>
-<textarea id="bulkStudents" rows="6" placeholder="Ama Serwaa, Basic 1, Mrs Serwaa, 0244000000, Bus 1"></textarea>
-<button class="btn" onclick="bulkAddStudents()">📥 Import</button></div>
-<div class="card"><table><tr><th>Name</th><th>Class</th><th>Parent</th><th>Phone</th>${canSeeFees()?'<th>Fees</th><th>Paid</th><th>Status</th>':''}<th></th></tr>
-${list.map(({s,i})=>`<tr><td>${s.name}</td><td>${s.cls}</td><td>${s.parent||''}</td><td>${s.phone||''}</td>${canSeeFees()?`<td>GH₵${s.fees||0}</td><td>GH₵${s.paid||0}</td><td>${(s.paid||0)>=(s.fees||0)?'✅ Paid':(s.paid||0)>0?'🟡 Part':'🔴 Owing'}</td>`:''}<td><button onclick="editStudent(${i})">✏️</button></td></tr>`).join('')}
-</table></div>`;
-}catch(e){alert('Error: '+e.message);return _studentsPage()}
-};
+function isTeacherUser(){return typeof userRole!=='undefined'&&userRole=='Teacher'&&typeof teacherProfile!=='undefined'&&teacherProfile}
+const _page=page;
+page=function(p){let r=_page(p);setTimeout(function(){if(p=='students'&&isTeacherUser()){let f=document.getElementById('newStudentFees');if(f){f.value=1000;f.readOnly=true}let c=document.getElementById('newStudentClass');if(c&&teacherProfile.classTeacher){c.value=teacherProfile.classTeacher;c.disabled=true}document.querySelectorAll('.delBtn').forEach(function(b){b.style.display='none'})}},50);return r};
 const _addStudent=addStudent;
-addStudent=function(){if(isTeacherUser()){document.getElementById('newStudentClass').value=teacherProfile.classTeacher;document.getElementById('newStudentFees').value=1000}_addStudent()};
+addStudent=function(){if(isTeacherUser()){let f=document.getElementById('newStudentFees');if(f)f.value=1000;let c=document.getElementById('newStudentClass');if(c)c.value=teacherProfile.classTeacher}return _addStudent()};
 const _bulkAddStudents=bulkAddStudents;
-bulkAddStudents=function(){if(isTeacherUser()){let t=document.getElementById('bulkStudents');t.value=t.value.split('\n').filter(l=>l.trim()).map(l=>{let p=l.split(',').map(x=>x.trim());p[1]=teacherProfile.classTeacher;p[5]=1000;return p.join(',')}).join('\n')}_bulkAddStudents()};
+bulkAddStudents=function(){if(isTeacherUser()){let t=document.getElementById('bulkStudents');if(t)t.value=t.value.split('\n').filter(function(l){return l.trim()}).map(function(l){let p=l.split(',').map(function(x){return x.trim()});p[1]=teacherProfile.classTeacher;p[5]=1000;return p.join(',')}).join('\n')}return _bulkAddStudents()};
 const _editStudent=editStudent;
-editStudent=function(i){if(!isTeacherUser())return _editStudent(i);let s=S.students[i];let n=prompt('Student name',s.name);if(n===null)return;let p=prompt('Parent name',s.parent||'');if(p===null)return;let ph=prompt('Parent phone',s.phone||'');if(ph===null)return;s.name=n;s.parent=p;s.phone=ph;s.phones=[ph];save();render()};
-function toggleFeeReminder(i){S.teachers[i].feeReminders=!S.teachers[i].feeReminders;save();render()}
+editStudent=async function(i){if(!isTeacherUser())return _editStudent(i);let l=studentsData().slice(),s=l[i];let name=prompt('Student name',s.name);if(!name)return;s.name=name;s.parent=prompt('Parent',s.parent)||s.parent;s.phone=normalizePhone(prompt('Parent phone',s.phone)||s.phone);s.bus=prompt('Bus',s.bus)||s.bus;try{await window.fbSaveStudents(l);alert('✅ Updated');page('students')}catch(e){alert(e.message)}};
+const _deleteStudent=deleteStudent;
+deleteStudent=function(i){if(isTeacherUser())return alert('Only Admin can delete students');return _deleteStudent(i)};
+let rb=document.createElement('button');rb.textContent='🔄 Refresh';rb.style.cssText='position:fixed;right:14px;bottom:86px;z-index:9999;padding:10px 14px;border-radius:24px;border:0;background:#0b6e4f;color:#fff;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.3)';rb.onclick=function(){location.reload()};document.body.appendChild(rb);
 </script>
 </body></html>
