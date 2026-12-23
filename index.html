@@ -917,5 +917,28 @@ function addTwiButtons(){
   });
 }
 setInterval(addTwiButtons, 2000);
+// TWI VOICE BUTTON FIX
+function speakTwi(text){
+  if(!('speechSynthesis' in window)) return alert('Voice not supported on this phone');
+  window.speechSynthesis.cancel();
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = 'ak-GH'; // Twi / Akan
+  msg.rate = 0.9;
+  window.speechSynthesis.speak(msg);
+}
+
+// Add speaker button to every announcement
+setTimeout(()=>{
+  document.querySelectorAll('.announcement, [class*="announce"]').forEach(el=>{
+    if(el.querySelector('.twi-btn')) return;
+    let txt = el.innerText.replace('Merry Christmas','').trim();
+    let btn = document.createElement('button');
+    btn.className = 'twi-btn';
+    btn.innerHTML = '🔊 Listen in Twi';
+    btn.style.cssText = 'background:#FFD700;border:none;padding:8px 12px;border-radius:20px;margin-top:8px;font-weight:bold;';
+    btn.onclick = (e)=>{ e.stopPropagation(); speakTwi(txt); };
+    el.appendChild(btn);
+  });
+}, 1000);
 </script>
 </body></html>
