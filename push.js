@@ -16,3 +16,4 @@ if(currentUser)await setDoc(doc(db,'users',currentUser.uid),{fcmToken:token,push
 alert('Push notifications ON ✅');}
 }catch(e){console.log('Push error',e);}}
 document.addEventListener('click',function once(){document.removeEventListener('click',once);setTimeout(registerPush,1000);});
+const b=document.createElement('button');b.textContent='🔔 Enable Notifications';b.style.cssText='position:fixed;bottom:90px;right:16px;z-index:99999;padding:14px;background:#f59e0b;color:#fff;border:0;border-radius:30px;font-weight:bold';b.onclick=()=>{if(!currentUser){alert('Login first');return}b.remove();registerPush()};document.body.appendChild(b);A
