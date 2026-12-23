@@ -670,17 +670,13 @@ window.fbSaveBusLocation=async d=>{window.cloudBusLocation=d;
 await setDoc(doc(db,'busLocation',window.schoolDocId()),{...d,schoolId:window.schoolDocId(),updatedAt:serverTimestamp()},{merge:true})};
 </script><script type="module" src="push.js"></script>
 <script>
-function isTeacherUser(){return typeof userRole!=='undefined'&&userRole=='Teacher'&&typeof teacherProfile!=='undefined'&&teacherProfile}
-const _page=page;
-page=function(p){let r=_page(p);setTimeout(function(){if(p=='students'&&isTeacherUser()){let f=document.getElementById('newStudentFees');if(f){f.value=1000;f.readOnly=true}let c=document.getElementById('newStudentClass');if(c&&teacherProfile.classTeacher){c.value=teacherProfile.classTeacher;c.disabled=true}document.querySelectorAll('.delBtn').forEach(function(b){b.style.display='none'})}},50);return r};
-const _addStudent=addStudent;
-addStudent=function(){if(isTeacherUser()){let f=document.getElementById('newStudentFees');if(f)f.value=1000;let c=document.getElementById('newStudentClass');if(c)c.value=teacherProfile.classTeacher}return _addStudent()};
-const _bulkAddStudents=bulkAddStudents;
-bulkAddStudents=function(){if(isTeacherUser()){let t=document.getElementById('bulkStudents');if(t)t.value=t.value.split('\n').filter(function(l){return l.trim()}).map(function(l){let p=l.split(',').map(function(x){return x.trim()});p[1]=teacherProfile.classTeacher;p[5]=1000;return p.join(',')}).join('\n')}return _bulkAddStudents()};
-const _editStudent=editStudent;
-editStudent=async function(i){if(!isTeacherUser())return _editStudent(i);let l=studentsData().slice(),s=l[i];let name=prompt('Student name',s.name);if(!name)return;s.name=name;s.parent=prompt('Parent',s.parent)||s.parent;s.phone=normalizePhone(prompt('Parent phone',s.phone)||s.phone);s.bus=prompt('Bus',s.bus)||s.bus;try{await window.fbSaveStudents(l);alert('✅ Updated');page('students')}catch(e){alert(e.message)}};
-const _deleteStudent=deleteStudent;
-deleteStudent=function(i){if(isTeacherUser())return alert('Only Admin can delete students');return _deleteStudent(i)};
-let rb=document.createElement('button');rb.textContent='🔄 Refresh';rb.style.cssText='position:fixed;right:14px;bottom:86px;z-index:9999;padding:10px 14px;border-radius:24px;border:0;background:#0b6e4f;color:#fff;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.3)';rb.onclick=function(){location.reload()};document.body.appendChild(rb);
+let mkRb=document.createElement('button');mkRb.textContent='🔄 Refresh';mkRb.style.cssText='position:fixed;right:14px;bottom:150px;z-index:99999;padding:10px 14px;border-radius:24px;border:0;background:#0b6e4f;color:#fff;font-weight:bold';mkRb.onclick=function(){location.reload()};document.body.appendChild(mkRb);
+function mkIsTeacher(){return typeof userRole!=='undefined'&&userRole=='Teacher'&&typeof teacherProfile!=='undefined'&&!!teacherProfile}
+let mkOldPage=page;
+page=function(p){let r=mkOldPage(p);setTimeout(function(){if(p=='students'&&mkIsTeacher()){let f=document.getElementById('newStudentFees');if(f){f.value=1000;f.readOnly=true}let c=document.getElementById('newStudentClass');if(c&&teacherProfile.classTeacher){c.value=teacherProfile.classTeacher;c.disabled=true}document.querySelectorAll('.delBtn').forEach(function(b){b.style.display='none'})}},80);return r};
+if(typeof addStudent!=='undefined'){let mkOldAdd=addStudent;addStudent=function(){if(mkIsTeacher()){let f=document.getElementById('newStudentFees');if(f)f.value=1000;let c=document.getElementById('newStudentClass');if(c)c.value=teacherProfile.classTeacher}return mkOldAdd()}}
+if(typeof bulkAddStudents!=='undefined'){let mkOldBulk=bulkAddStudents;bulkAddStudents=function(){if(mkIsTeacher()){let t=document.getElementById('bulkStudents');if(t)t.value=t.value.split('\n').filter(function(l){return l.trim()}).map(function(l){let p=l.split(',').map(function(x){return x.trim()});p[1]=teacherProfile.classTeacher;p[5]=1000;return p.join(',')}).join('\n')}return mkOldBulk()}}
+if(typeof editStudent!=='undefined'){let mkOldEdit=editStudent;editStudent=async function(i){if(!mkIsTeacher())return mkOldEdit(i);let l=studentsData().slice(),s=l[i];let name=prompt('Student name',s.name);if(!name)return;s.name=name;s.parent=prompt('Parent',s.parent)||s.parent;s.phone=normalizePhone(prompt('Parent phone',s.phone)||s.phone);s.bus=prompt('Bus',s.bus)||s.bus;try{await window.fbSaveStudents(l);alert('✅ Updated');page('students')}catch(e){alert(e.message)}}}
+if(typeof deleteStudent!=='undefined'){let mkOldDelete=deleteStudent;deleteStudent=function(i){if(mkIsTeacher())return alert('Only Admin can delete students');return mkOldDelete(i)}}
 </script>
 </body></html>
