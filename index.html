@@ -749,5 +749,55 @@ function busPage(mode){
   <button class="redBtn" onclick="stopGPS()">Stop GPS</button>
   <button class="yellow" onclick="busArrived()">🏁 Arrived at Stop</button>`:''}</div>`;
 } 
+ // BUS PAGE - Map INSIDE app
+function busPage(mode){
+  let s=schoolSettings(), b=window.cloudBusLocation;
+  let mapHtml = '';
+  if(b && b.lat){
+    mapHtml = `<iframe src="https://maps.google.com/maps?q=${b.lat},${b.lng}&z=16&output=embed" style="width:100%;height:260px;border:0;border-radius:22px" loading="lazy"></iframe>
+    <p style="text-align:center"><small>📍 ${b.lat}, ${b.lng} • ${b.time||''}</small></p>`;
+  } else {
+    mapHtml = `<div class="map">🚌<br><small style="font-size:16px">No GPS yet</small></div>`;
+  }
+  return head('Live Bus', myChild().bus||'Bus')+`<div class="wrap">
+  <div class="blue"><span class="live">● ${b?'LIVE GPS':'NO GPS YET'}</span>
+  <div class="big">${b?b.status:'Driver not sharing'}</div><p>${b?b.bus+' • '+b.driver+' • '+b.time:''}</p></div>
+  ${mapHtml}
+  <button class="outlineBtn" onclick="refreshBus()">🔄 Refresh Location</button>
+  <div class="card"><div class="btnRow">
+  <a class="callBtn" href="tel:${telLink(s.driverPhone)}">📞 Driver</a>
+  <a class="waBtn" href="${waLink(s.driverPhone)}" target="_blank">💬 WhatsApp</a>
+  <a class="officeBtn" href="tel:${telLink(s.office)}">📞 Office</a></div></div>
+  ${mode=='driver'?`<button class="greenBtn" onclick="startGPS()">📍 Start Sharing GPS</button>
+  <button class="redBtn" onclick="stopGPS()">Stop GPS</button>
+  <button class="yellow" onclick="busArrived()">🏁 Arrived at Stop</button>`:''}</div>`;
+} 
+// TWI VOICE - Read announcements in Twi
+function speakTwi(text){
+  if(!('speechSynthesis' in window)) return alert('Voice not supported on this phone');
+  window.speechSynthesis.cancel();
+  // Simple Twi translations for common school words
+  let twi = text
+    .replace(/school/gi,'sukuu')
+    .replace(/fees/gi,'sika')
+    .replace(/child/gi,'abofra')
+    .replace(/children/gi,'mmofra')
+    .replace(/homework/gi,'adwuma a wode ko fie')
+    .replace(/tomorrow/gi,'okye')
+    .replace(/today/gi,'enne')
+    .replace(/parent/gi,'awofo')
+    .replace(/teacher/gi,'kyerɛkyerɛni')
+    .replace(/exam/gi,'sɔhwɛ')
+    .replace(/meeting/gi,'nhyiam')
+    .replace(/holiday/gi,'ahome')
+    .replace(/bus/gi,'bɔs');
+  let u = new SpeechSynthesisUtterance(twi);
+  u.lang = 'en-GH';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+function twiButton(title, msg){
+  return `<button class="outlineBtn" onclick="speakTwi('${(title+' . '+msg).replace(/'/g,'')}')">🔊 Play in Twi</button>`;
+}
 </script>
 </body></html>
