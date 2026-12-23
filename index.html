@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MySchool GH</title>
+<meta name="theme-color" content="#0877e8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.PNG"><link rel="apple-touch-icon" href="icon.PNG">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#dbeafe;color:#10233f}
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#063b8f,#0877e8 60%,#00a6ff);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;transition:opacity .5s}
+#splash img{width:130px;height:130px;border-radius:32px;box-shadow:0 18px 40px #0005}
+#splash h1{margin:18px 0 4px;font-size:34px}#splash p{opacity:.9;margin:0}
+.phone{max-width:430px;margin:auto;background:#f4f9ff;min-height:100vh;padding-bottom:96px}.hide{display:none!important}
+.head{background:linear-gradient(135deg,#063b8f,#0877e8 60%,#00a6ff);color:#fff;padding:22px 18px 34px;border-radius:0 0 34px 34px}
+.head h1{margin:14px 0 3px;font-size:27px}.head p{margin:2px 0;opacity:.9}
+.top{display:flex;justify-content:space-between;align-items:center}
+.bell{background:#fff;color:#0877e8;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;position:relative;font-size:20px}
+.dot{position:absolute;top:2px;right:2px;background:#e23;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:grid;place-items:center;font-weight:bold}
+.wrap{padding:0 16px;margin-top:-20px}.card{background:#fff;border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 6px 20px #0b3b7614}
+.child{display:flex;align-items:center;gap:13px}.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#0877e8);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:bold;border:3px solid #bfe1ff;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}.small{width:44px;height:44px}.large{width:96px;height:96px;font-size:42px;margin:auto}
+.pill{background:#e0f0ff;color:#0877e8;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.blue{background:linear-gradient(135deg,#075fc4,#0096ff);color:#fff;border-radius:24px;padding:20px;margin:12px 0}
+.cols{display:flex;justify-content:space-between;text-align:center;gap:6px}.cols div{flex:1;min-width:0}
+.big{font-size:29px;font-weight:800}.blue .cols .big{font-size:21px;white-space:nowrap}
+.bar{height:9px;background:#dbeafe;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#ffc107}
+button{border:0;border-radius:15px;padding:13px;font-weight:bold;background:#eaf2ff;cursor:pointer}
+.main{width:100%;background:linear-gradient(90deg,#0877e8,#00a6ff);color:#fff;font-size:16px;margin:7px 0}
+.yellow{width:100%;background:#ffc107;color:#111;font-size:17px;padding:17px;margin:7px 0}
+.greenBtn{width:100%;background:#22b573;color:#fff;font-size:18px;padding:18px;margin:10px 0;border-radius:18px}
+.denyBtn{width:100%;background:#e11d48;color:#fff;font-size:18px;padding:18px;margin:7px 0;border-radius:18px}
+.callBtn{background:#22b573;color:#fff;flex:1}.waBtn{background:#25d366;color:#fff;flex:1}.notifyBtn{background:#eaf4ff;color:#0877e8;flex:1}
+.officeBtn{background:#0877e8;color:#fff;flex:1}.gateBtn{background:#f59e0b;color:#fff;flex:1}
+.redBtn{width:100%;background:#fff1f2;color:#e23;border:1.5px solid #fecdd3;margin:7px 0}
+.outlineBtn{width:100%;background:#fff;color:#0877e8;border:1.5px solid #bcd8f7;margin:7px 0}
+.delBtn{background:#fff1f2;color:#e23;padding:9px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{background:#fff;border-radius:22px;padding:17px;box-shadow:0 6px 20px #0b3b7614;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #edf2f8;gap:8px}
+.green{color:#159947;font-weight:bold}.badge{background:#dcfce7;color:#15803d;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.badgeAmber{background:#fef3c7;color:#b45309;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #cbd9ea;border-radius:15px;font-size:16px;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tabs button{padding:12px 2px;font-size:13px}
+.authTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.authTabs button{padding:14px}
+.active{background:#0877e8!important;color:#fff}.presentBtn{background:#22b573!important;color:#fff}
+.absentBtn{background:#f43f5e!important;color:#fff}.lateBtn{background:#f59e0b!important;color:#fff}
+.att button{padding:9px;border-radius:10px;background:#fff;border:1px solid #d7e3f2}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fffffff2;display:flex;padding:9px 9px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e3edf8;z-index:5}
+.nav button{flex:1;background:transparent;color:#64748b;font-size:12px;border-radius:16px}.nav .on{background:#e0f0ff;color:#0877e8}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:13px}
+.quick span{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#e0f0ff;font-size:24px}
+.upload{text-align:center;border:2px dashed #9ec9f5;border-radius:18px;padding:16px;margin:10px 0}
+.upload .avatar{width:110px;height:110px;margin:0 auto 10px;font-size:44px;border-radius:24px}
+.map{position:relative;height:300px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#cdeffd,#dcfce7 55%,#fef3c7)}
+.route{position:absolute;left:12%;top:72%;width:72%;height:6px;background:repeating-linear-gradient(90deg,#0877e8 0 12px,transparent 12px 20px);transform:rotate(-32deg);transform-origin:left}
+.place{position:absolute;background:#fff;padding:3px 8px;border-radius:12px;font-size:12px;font-weight:bold}
+#busPin{position:absolute;font-size:42px;transform:translate(-50%,-50%);transition:all 1s}
+.live{background:#e23;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.network{display:flex;align-items:center;gap:12px;border:2px solid #e2e8f0;border-radius:16px;padding:14px;margin:9px 0}
+.netLogo{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+.notif{display:flex;gap:12px;padding:14px 0;cursor:pointer}.notifIcon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.unread{background:#eaf4ff;border-radius:14px;padding:14px;margin:6px -6px}
+.btnRow{display:flex;gap:8px;margin-top:9px}.btnRow a,.btnRow button{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font-weight:bold}
+.error{background:#fff1f2;color:#be123c;border-radius:16px;padding:15px;margin:10px 0;text-align:center}
+.success{background:#e9f9ef;color:#15803d;border-radius:16px;padding:15px;margin:10px 0;text-align:center}
+.otp{font-size:30px;text-align:center;letter-spacing:12px;font-weight:bold}
+.alertCard{background:#fff7e5;border:2px solid #f59e0b;border-radius:22px;padding:17px;margin:12px 0;cursor:pointer}
+.visitorPhoto{width:100%;height:280px;border-radius:22px;background:linear-gradient(135deg,#fde68a,#93c5fd);display:grid;place-items:center;font-size:100px;overflow:hidden}
+.visitorPhoto img{width:100%;height:100%;object-fit:cover}
+.scoreHead,.scoreRow{display:grid;grid-template-columns:1fr 62px 62px 52px 38px;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid #edf2f8}
+.scoreHead{font-size:12px;color:#64748b;font-weight:bold}.scoreRow input{padding:10px 4px;margin:0;text-align:center;font-weight:bold}
+.totalBox{text-align:center;font-weight:800}.grade{text-align:center;background:#22b573;color:#fff;border-radius:9px;padding:5px;font-weight:bold}
+.subj{display:grid;grid-template-columns:105px 1fr 36px 34px;align-items:center;gap:8px;padding:11px 0}
+.hwPhoto{width:100%;max-height:240px;object-fit:cover;border-radius:16px}
+.logo{width:104px;height:104px;border-radius:28px;box-shadow:0 14px 30px #0004}
+</style></head><body>
+<div id="splash"><img src="icon.PNG" onerror="this.outerHTML='<div style=font-size:80px>🎓</div>'">
+<h1>MySchool GH</h1><p>School management made easy</p></div>
+<div class="phone">
+<section id="login"><div class="head" style="text-align:center;padding-top:44px">
+<img class="logo" src="icon.PNG" onerror="this.outerHTML='<div style=font-size:64px>🎓</div>'">
+<h1>MySchool GH</h1><p>School management made easy</p></div>
+<div class="wrap"><div class="card">
+<div class="authTabs"><button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
+<button id="signupTab" onclick="showAuth('signup')">Sign Up</button></div>
+<div id="loginBox"><h2>Welcome Back 👋</h2><div class="tabs">
+<button class="roleBtn active" onclick="setRole(this,'Parent')">Parent</button>
+<button class="roleBtn" onclick="setRole(this,'Teacher')">Teacher</button>
+<button class="roleBtn" onclick="setRole(this,'Admin')">Admin</button>
+<button class="roleBtn" onclick="setRole(this,'Driver')">Driver</button>
+<button class="roleBtn" onclick="setRole(this,'Super')">Super</button></div>
+<input id="loginEmail" placeholder="Email or Phone 0244 123 456">
+<input id="loginPassword" type="password" placeholder="Password">
+<p><small>Parents use phone number. Teacher/Admin/Driver use email.</small></p>
+<button class="main" onclick="login()">Login</button>
+<button class="outlineBtn" id="installBtn" style="display:none" onclick="installApp()">📲 Install App</button></div>
+<div id="signupBox" class="hide"><h2>Sign Up</h2>
+<div class="tabs" style="grid-template-columns:repeat(4,1fr)">
+<button class="suBtn active" onclick="showSignup('Parent',this)">Parent</button>
+<button class="suBtn" onclick="showSignup('Admin',this)">Admin</button>
+<button class="suBtn" onclick="showSignup('Teacher',this)">Teacher</button>
+<button class="suBtn" onclick="showSignup('Driver',this)">Driver</button></div>
+<div id="suParent"><h3>Parent Sign Up</h3>
+<input id="signupPhone" placeholder="0244 123 456"><button class="main" onclick="checkSignup()">Check Number</button>
+<div id="signupMsg"></div><div id="otpBox" class="hide">
+<input id="otpInput" class="otp" maxlength="4" placeholder="1234"><input id="signupPassword" type="password" placeholder="Create Password">
+<button class="greenBtn" onclick="verifyOtp()">Verify ✅</button></div></div>
+<div id="suAdmin" class="hide"><h3>School Admin Sign Up</h3>
+<input id="suSchoolName" placeholder="School Name">
+<input id="suAdminName" placeholder="Admin Full Name">
+<input id="suAdminEmail" placeholder="Admin Email">
+<input id="suAdminPassword" type="password" placeholder="Create Password">
+<input id="suAdminStudents" type="number" placeholder="Number of Students">
+<button class="greenBtn" onclick="adminSignup()">Create School ✅</button></div>
+<div id="suTeacher" class="hide"><h3>Teacher Sign Up</h3>
+<input id="suTeacherName" placeholder="Teacher Full Name">
+<input id="suTeacherCode" placeholder="Teacher Code from Admin">
+<input id="suTeacherEmail" placeholder="Teacher Email">
+<input id="suTeacherPassword" type="password" placeholder="Create Password">
+<button class="greenBtn" onclick="teacherSignup()">Join School ✅</button></div>
+<div id="suDriver" class="hide"><h3>Driver Sign Up</h3>
+<input id="suDriverName" placeholder="Driver Full Name">
+<input id="suDriverCode" placeholder="Driver Code from Admin">
+<input id="suDriverEmail" placeholder="Driver Email">
+<input id="suDriverPassword" type="password" placeholder="Create Password">
+<button class="greenBtn" onclick="driverSignup()">Join School ✅</button></div>
+</div></div></div></section>
+<section id="app" class="hide"><div id="content"></div></section></div>
+<nav id="nav" class="nav hide"></nav>
+<script>
+setTimeout(()=>{let s=document.getElementById('splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},1400);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;
+let b=document.getElementById('installBtn');if(b)b.style.display='block'});
+async function installApp(){if(!installPrompt){alert('iPhone: Safari Share > Add to Home Screen');return}
+installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
+let userRole='Parent',cur='home',busTimer=null,busStep=0,payAmount=0,signupParent=null,resultSubjectSel='Mathematics';
+let currentSchool=null,teacherRequests=[],teacherProfile=null;
+const $=id=>document.getElementById(id),TOTAL=1000;
+const SUBJECTS=['Mathematics','English','Science','Social Studies','Computing','Creative Arts','RME','French','Twi'];
+const CLASSES=['Creche','Nursery','KG 1','KG 2','Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','JHS 1','JHS 2','JHS 3'];
+function classOptions(sel){return CLASSES.map(c=>`<option ${c==sel?'selected':''}>${c}</option>`).join('')}
+function subjectOptions(sel){return SUBJECTS.map(c=>`<option ${c==sel?'selected':''}>${c}</option>`).join('')}
+function mySubjects(){if(!teacherProfile)return SUBJECTS;
+let list=[];if(teacherProfile.classTeacher&&teacherProfile.classTeacher!='None')list.push(...SUBJECTS);
+(teacherProfile.subjects||[]).forEach(x=>{if(!list.includes(x.subject))list.push(x.subject)});
+return list.length?list:SUBJECTS}
+function myClass(){return teacherProfile&&teacherProfile.classTeacher&&teacherProfile.classTeacher!='None'?teacherProfile.classTeacher:'Class 4'}
+function defaultStudents(){return[
+{name:'Ama Mensah',cls:'Class 4',parent:'Mrs. Efua Mensah',phone:'0244123456'},
+{name:'Kwame Boateng',cls:'Class 4',parent:'Mr. Boateng',phone:'0501234567'},
+{name:'Efua Asante',cls:'Class 4',parent:'Mrs. Asante',phone:'0551234567'},
+{name:'Yaw Darko',cls:'Class 4',parent:'Mr. Darko',phone:'0241234567'},
+{name:'Akosua Frimpong',cls:'Class 4',parent:'Mrs. Frimpong',phone:'0201234567'}]}
+function studentsData(){return window.cloudStudents&&window.cloudStudents.length?window.cloudStudents:defaultStudents()}
+function studentNames(){return studentsData().map(s=>s.name)}
+async function addStudent(){let name=$('newStudentName').value.trim();if(!name){alert('Enter student name');return}
+let list=studentsData().slice();
+list.push({name,cls:$('newStudentClass').value,parent:$('newParentName').value,phone:normalizePhone($('newParentPhone').value)});
+try{await window.fbSaveStudents(list);alert('✅ '+name+' added');page('students')}
+catch(e){alert('Save failed: '+e.message)}}
+async function deleteStudent(i){let list=studentsData().slice();
+if(!confirm('Delete '+list[i].name+'?'))return;list.splice(i,1);
+try{await window.fbSaveStudents(list);page('students')}catch(e){alert('Delete failed: '+e.message)}}
+function studentsPage(){let list=studentsData();
+return head('Students',list.length+' students')+`<div class="wrap"><div class="card">
+${list.map((s,i)=>`<div class="row"><div class="avatar small">${s.name[0]}</div>
+<div style="flex:1"><b>${s.name}</b><br><small>${s.cls} • ${s.parent} • ${s.phone}</small></div>
+<button class="delBtn" onclick="deleteStudent(${i})">🗑️</button></div>`).join('')}</div>
+<div class="card"><h3>➕ Add Student</h3>
+<input id="newStudentName" placeholder="Student Name">
+<select id="newStudentClass">${classOptions('Class 4')}</select>
+<input id="newParentName" placeholder="Parent Name">
+<input id="newParentPhone" placeholder="Parent Phone 0244...">
+<button class="greenBtn" onclick="addStudent()">Add Student ✅</button></div></div>`}
+async function approveTeacher(i){let t=teacherRequests[i];
+let subjects=$('extraSub'+i).value=='None'?[]:[{cls:$('extraCls'+i).value,subject:$('extraSub'+i).value}];
+try{await window.fbUpdateTeacher(t.id,{status:'Approved',classTeacher:$('classTeacher'+i).value,subjects});
+alert('✅ '+t.name+' approved');
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id);page('teachers')}
+catch(e){alert('Failed: '+e.message)}}
+async function approveDriver(i){let t=teacherRequests[i];
+try{await window.fbUpdateTeacher(t.id,{status:'Approved',bus:$('bus'+i).value,route:$('route'+i).value});
+alert('✅ '+t.name+' approved');
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id);page('drivers')}
+catch(e){alert('Failed: '+e.message)}}
+async function rejectTeacher(i){let t=teacherRequests[i];if(!confirm('Reject '+t.name+'?'))return;
+try{await window.fbUpdateTeacher(t.id,{status:'Rejected'});
+teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id);page(t.type=='Driver'?'drivers':'teachers')}
+catch(e){alert('Failed: '+e.message)}}
+function teachersPage(){if(!currentSchool)return head('Teachers','')+`<div class="wrap"><div class="card">No school linked. Sign up as Admin to create school.</div></div>`;
+let list=teacherRequests.map((t,i)=>({t,i})).filter(x=>x.t.type!='Driver');
+return head('Teachers',currentSchool.name)+`<div class="wrap">
+<div class="card"><b>👨‍🏫 Teacher Code: ${currentSchool.teacherCode}</b><br><small>Give to teachers of ${currentSchool.name} only</small></div>
+${list.length?list.map(({t,i})=>`<div class="card">
+<div class="row"><div><b>${t.name}</b><br><small>${t.email}</small></div>
+<span class="${t.status=='Approved'?'badge':'badgeAmber'}">${t.status}</span></div>
+${t.status=='Approved'?`<p>Class Teacher: <b>${t.classTeacher||'None'}</b><br>
+Extra: <b>${(t.subjects||[]).map(x=>x.subject+' - '+x.cls).join(', ')||'None'}</b></p>`:''}
+<label>Class Teacher of (all subjects)</label>
+<select id="classTeacher${i}"><option>None</option>${classOptions(t.classTeacher||'Class 4')}</select>
+<label>Extra Subject Class</label><select id="extraCls${i}">${classOptions('JHS 1')}</select>
+<label>Extra Subject</label><select id="extraSub${i}"><option>None</option>${subjectOptions('Science')}</select>
+<button class="greenBtn" onclick="approveTeacher(${i})">✅ Approve + Assign</button>
+<button class="redBtn" onclick="rejectTeacher(${i})">🚫 Reject</button></div>`).join('')
+:'<div class="card" style="text-align:center"><div style="font-size:50px">👨‍🏫</div><h3>No teacher requests yet</h3></div>'}
+</div>`}
+function driversPage(){let list=teacherRequests.map((t,i)=>({t,i})).filter(x=>x.t.type=='Driver');
+return head('Drivers',currentSchool?currentSchool.name:'')+`<div class="wrap">
+<div class="card"><b>🚌 Driver Code: ${currentSchool?(currentSchool.driverCode||'Old school, create new school'):'-'}</b></div>
+${list.length?list.map(({t,i})=>`<div class="card">
+<div class="row"><div><b>${t.name}</b><br><small>${t.email}</small></div>
+<span class="${t.status=='Approved'?'badge':'badgeAmber'}">${t.status}</span></div>
+${t.status=='Approved'?`<p>Bus: <b>${t.bus}</b> • Route: <b>${t.route}</b></p>`:''}
+<label>Assign Bus</label><select id="bus${i}"><option>Bus 1</option><option ${t.bus=='Bus 2'?'selected':''}>Bus 2</option><option>Bus 3</option></select>
+<label>Route</label><input id="route${i}" placeholder="Ejisu Route" value="${t.route||''}">
+<button class="greenBtn" onclick="approveDriver(${i})">✅ Approve + Assign</button>
+<button class="redBtn" onclick="rejectTeacher(${i})">🚫 Reject</button></div>`).join('')
+:'<div class="card" style="text-align:center"><div style="font-size:50px">🚌</div><h3>No driver requests yet</h3></div>'}
+</div>`}
+function schoolSettings(){try{return JSON.parse(localStorage.getItem('schoolSettings'))||{name:currentSchool?currentSchool.name:'Bright Future School',office:'0244000000',gate:'0555000000',whatsapp:'0244000000'}}catch(e){return{name:'Bright Future School',office:'0244000000',gate:'0555000000',whatsapp:'0244000000'}}}
+function telLink(p){p=p.replace(/\s/g,'');if(p.startsWith('0'))p='+233'+p.slice(1);return p}
+function gradeOf(t){return t>=80?'A':t>=70?'B':t>=60?'C':t>=50?'D':'F'}
+function homeworkData(){return window.cloudHomework||[]}
+function attendanceData(){return window.cloudAttendance||{}}
+function schoolsData(){try{return JSON.parse(localStorage.getItem('schoolsData'))||[{name:'Bright Future School',location:'Kumasi',students:324,status:'Trial'}]}catch(e){return[]}}
+function subData(){return window.cloudSubscription||{school:currentSchool?currentSchool.name:'Bright Future School',students:currentSchool?currentSchool.students:324,momo:'0244000000',trialStart:new Date().toISOString(),paidUntil:'',paymentRef:'',status:'Trial'}}
+function subPrice(n){return n<200?200:n<=500?350:500}
+function subEnd(){let s=subData();return s.paidUntil?new Date(s.paidUntil):new Date(new Date(s.trialStart).getTime()+30*86400000)}
+function subDaysLeft(){return Math.ceil((subEnd()-new Date())/86400000)}
+function subLocked(){return subDaysLeft()<-7}
+function subLabel(){let d=subDaysLeft(),s=subData();
+if(d>=0)return (s.paidUntil?'✅ Subscription':'🎁 Free Trial')+': '+d+' days left';
+if(d>=-7)return '⚠️ Expired, '+(-d)+' days grace left';return '🔒 Subscription expired'}
+async function submitSubPayment(){let ref=$('subRef').value.trim();if(!ref){alert('Enter MoMo reference');return}
+let s=subData();s.paymentRef=ref;s.status='Pending Approval';
+try{await window.fbSaveSubscription(s);alert('✅ Sent to Super Admin');page('subscription')}catch(e){alert('Failed: '+e.message)}}
+async function activateSub(){let s=subData();let base=subDaysLeft()>0?subEnd():new Date();
+s.paidUntil=new Date(base.getTime()+30*86400000).toISOString();s.status='Paid';s.paymentRef='';
+try{await window.fbSaveSubscription(s);alert('✅ Activated 1 month');page('home')}catch(e){alert('Failed: '+e.message)}}
+async function resetTrial(){let s=subData();s.trialStart=new Date().toISOString();s.paidUntil='';s.status='Trial';s.paymentRef='';
+try{await window.fbSaveSubscription(s);alert('🎁 Trial reset');page('home')}catch(e){alert('Failed: '+e.message)}}
+async function saveSubMomo(){let s=subData();s.momo=$('ownerMomo').value;s.students=+$('subStudents').value||324;
+try{await window.fbSaveSubscription(s);alert('Saved ✅');page('home')}catch(e){alert('Failed: '+e.message)}}
+function subscriptionPage(){let s=subData(),price=subPrice(s.students);
+return head('Subscription',s.school)+`<div class="wrap"><div class="blue">
+<div class="big">GH₵${price}/month</div><p>${s.students} students</p><p><b>${subLabel()}</b></p></div>
+<div class="card"><h3>Pay by MoMo</h3><p>Send <b>GH₵${price}</b> to:</p><div class="big">${s.momo}</div>
+${s.paymentRef?`<div class="success">⏳ Reference ${s.paymentRef} waiting approval</div>`:
+`<input id="subRef" placeholder="MoMo Transaction Reference">
+<button class="greenBtn" onclick="submitSubPayment()">✅ I Have Paid</button>`}</div></div>`}
+function calcScore(i){let t=(Math.min(30,+$('class'+i).value||0))+(Math.min(70,+$('exam'+i).value||0));
+$('total'+i).innerText=t;$('grade'+i).innerText=gradeOf(t)}
+function teacherResultsPage(){let saved=(window.cloudResults&&window.cloudResults[resultSubjectSel]&&window.cloudResults[resultSubjectSel].scores)||{};
+let status=window.cloudResults&&window.cloudResults[resultSubjectSel]?window.cloudResults[resultSubjectSel].status:'not saved';
+return head('Enter Results',myClass())+`<div class="wrap"><div class="card">
+<select onchange="resultSubjectSel=this.value;page('results')">${subjectOptions(resultSubjectSel)}</select>
+<p>Status: <b>${status}</b></p>
+<div class="scoreHead"><span>Student</span><span>Class /30</span><span>Exam /70</span><span>Total</span><span>Grade</span></div>
+${studentNames().map((name,i)=>{let v=saved[name]||[20,50],t=v[0]+v[1];
+return `<div class="scoreRow"><b>${name}</b><input id="class${i}" type="number" value="${v[0]}" oninput="calcScore(${i})">
+<input id="exam${i}" type="number" value="${v[1]}" oninput="calcScore(${i})">
+<span class="totalBox" id="total${i}">${t}</span><span class="grade" id="grade${i}">${gradeOf(t)}</span></div>`}).join('')}
+<button class="main" onclick="publishResults(false)">💾 Save Draft</button>
+<button class="greenBtn" onclick="publishResults(true)">📩 Publish to Parents</button></div></div>`}
+async function publishResults(pub){let scores={};
+studentNames().forEach((n,i)=>scores[n]=[Math.min(30,+$('class'+i).value||0),Math.min(70,+$('exam'+i).value||0)]);
+try{await window.fbSaveSubject(resultSubjectSel,scores,pub?'published':'draft');
+alert(pub?'✅ Published':'💾 Draft saved');page('results')}catch(e){alert('Save failed: '+e.message)}}
+function parentResultsPage(){let cloud=window.cloudResults||{};
+let subjects=SUBJECTS.filter(s=>cloud[s]&&cloud[s].status=='published'&&cloud[s].scores['Ama Mensah'])
+.map(s=>{let v=cloud[s].scores['Ama Mensah'];return[s,v[0]+v[1]]});
+if(!subjects.length)return head('Results','Term 2')+`<div class="wrap">${child()}
+<div class="card" style="text-align:center"><div style="font-size:50px">📊</div><h3>Results not published yet</h3></div></div>`;
+let avg=Math.round(subjects.reduce((a,s)=>a+s[1],0)/subjects.length);
+return head('Results','Term 2')+`<div class="wrap">${child()}
+<div class="blue"><div class="cols"><div><div class="big">${avg}%</div>Average</div>
+<div><div class="big">3rd</div>Position</div><div><div class="big">${gradeOf(avg)}</div>Grade</div></div></div>
+<div class="card">${subjects.map(s=>`<div class="subj"><b>${s[0]}</b>
+<div class="bar"><i style="width:${s[1]}%;background:#0877e8"></i></div><b>${s[1]}</b><span class="grade">${gradeOf(s[1])}</span></div>`).join('')}</div></div>`}
+function teacherHomeworkPage(){return head('Give Homework',myClass())+`<div class="wrap"><div class="card">
+<select id="hwSubject">${mySubjects().map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="hwTitle" value="Page 45, Questions 1-5">
+<textarea id="hwInstructions">Complete in exercise book. Show working.</textarea>
+<select id="hwDue"><option>Tomorrow</option><option>Friday</option></select>
+${uploadBox('Upload Homework Photo','homeworkPhoto','📚')}
+<button class="greenBtn" onclick="sendHomework()">📩 Send to Parents</button></div></div>`}
+async function sendHomework(){let list=homeworkData();
+list.unshift({subject:$('hwSubject').value,title:$('hwTitle').value,instructions:$('hwInstructions').value,due:$('hwDue').value,done:false});
+try{await window.fbSaveHomework(list);alert('✅ Sent');page('more')}catch(e){alert('Send failed: '+e.message)}}
+async function markHomework(i){let list=homeworkData();list[i].done=!list[i].done;
+try{await window.fbSaveHomework(list);page('homework')}catch(e){alert('Save failed: '+e.message)}}
+function parentHomeworkPage(){let list=homeworkData(),photo=localStorage.getItem('homeworkPhoto');
+if(!list.length)return head('Homework','Class 4')+`<div class="wrap">${child()}
+<div class="card" style="text-align:center"><div style="font-size:50px">📚</div><h3>No homework yet</h3></div></div>`;
+return head('Homework','Class 4')+`<div class="wrap">${child()}
+${list.map((h,i)=>`<div class="card"><span class="pill">${h.subject}</span> <span class="badge">Due ${h.due}</span>
+<h3>${h.title}</h3><p>${h.instructions}</p>${i==0&&photo?`<img class="hwPhoto" src="${photo}">`:''}
+<button class="${h.done?'main':'greenBtn'}" onclick="markHomework(${i})">${h.done?'✅ Done':'Mark Done ✅'}</button></div>`).join('')}</div>`}
+async function saveAttendance(){let data={};
+document.querySelectorAll('.attRow').forEach(r=>{let s=r.querySelector('.presentBtn,.absentBtn,.lateBtn');
+data[r.dataset.name]=s?s.dataset.s:'Present'});
+try{await window.fbSaveAttendance(data);alert('✅ Attendance saved');page('home')}catch(e){alert('Save failed: '+e.message)}}
+function saveSettings(){localStorage.setItem('schoolSettings',JSON.stringify({name:$('schoolName').value,office:$('officePhone').value,gate:$('gatePhone').value,whatsapp:$('schoolWhatsapp').value}));alert('Saved ✅');page('settings')}
+function settingsPage(){let s=schoolSettings();
+return head('School Settings','Admin')+`<div class="wrap"><div class="card">
+${uploadBox('Upload Logo','schoolLogo','🏫')}<input id="schoolName" value="${s.name}">
+<label>Office</label><input id="officePhone" value="${s.office}">
+<label>Gate</label><input id="gatePhone" value="${s.gate}">
+<label>WhatsApp</label><input id="schoolWhatsapp" value="${s.whatsapp}">
+<button class="main" onclick="saveSettings()">Save ✅</button></div></div>`}
+function registeredParents(){return studentsData().map(s=>({phone:s.phone,parent:s.parent,child:s.name}))}
+function normalizePhone(p){p=(p||'').replace(/\s/g,'');if(p.startsWith('+233'))p='0'+p.slice(4);return p}
+function showAuth(t){$('loginBox').classList.toggle('hide',t!='login');$('signupBox').classList.toggle('hide',t!='signup');
+$('loginTab').classList.toggle('active',t=='login');$('signupTab').classList.toggle('active',t=='signup')}
+function showSignup(r,b){document.querySelectorAll('.suBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+$('suParent').classList.toggle('hide',r!='Parent');$('suAdmin').classList.toggle('hide',r!='Admin');
+$('suTeacher').classList.toggle('hide',r!='Teacher');$('suDriver').classList.toggle('hide',r!='Driver')}
+async function adminSignup(){try{let email=$('suAdminEmail').value.trim();
+await window.fbSignup(email,$('suAdminPassword').value);
+let code='TCH-'+Math.floor(1000+Math.random()*9000);
+let dcode='DRV-'+Math.floor(1000+Math.random()*9000);
+let school={name:$('suSchoolName').value,adminName:$('suAdminName').value,adminEmail:email,students:+$('suAdminStudents').value||0,teacherCode:code,driverCode:dcode,status:'Trial'};
+school.id=await window.fbCreateSchool(school);currentSchool=school;teacherRequests=[];
+await loadAll();userRole='Admin';
+alert('🎉 '+school.name+' created! Teacher Code: '+code+' Driver Code: '+dcode);
+$('login').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');page('home')}
+catch(e){alert('Sign up failed: '+e.message)}}
+async function teacherSignup(){try{let email=$('suTeacherEmail').value.trim();
+await window.fbSignup(email,$('suTeacherPassword').value);
+let school=await window.fbFindSchoolByCode($('suTeacherCode').value.trim());
+if(!school){alert('🚫 Wrong Teacher Code. Ask your Admin.');return}
+await window.fbSaveTeacherRequest({name:$('suTeacherName').value,email,schoolId:school.id,schoolName:school.name,type:'Teacher'});
+alert('✅ Request sent to '+school.name+' Admin. Wait for approval.');location.reload()}
+catch(e){alert('Sign up failed: '+e.message)}}
+async function driverSignup(){try{let email=$('suDriverEmail').value.trim();
+await window.fbSignup(email,$('suDriverPassword').value);
+let school=await window.fbFindSchoolByDriverCode($('suDriverCode').value.trim());
+if(!school){alert('🚫 Wrong Driver Code. Ask your Admin.');return}
+await window.fbSaveTeacherRequest({name:$('suDriverName').value,email,schoolId:school.id,schoolName:school.name,type:'Driver'});
+alert('✅ Request sent to '+school.name+' Admin. Wait for approval.');location.reload()}
+catch(e){alert('Sign up failed: '+e.message)}}
+async function checkSignup(){await window.fbLoadStudents();
+signupParent=registeredParents().find(p=>normalizePhone(p.phone)==normalizePhone($('signupPhone').value));
+if(!signupParent){$('signupMsg').innerHTML=`<div class="error">🚫 Not registered. Call ${schoolSettings().office}</div>`;return}
+$('signupMsg').innerHTML=`<div class="success">✅ ${signupParent.parent}, parent of ${signupParent.child}</div>`;$('otpBox').classList.remove('hide')}
+async function loadAll(){await window.fbLoadStudents();await window.fbLoadResults();await window.fbLoadHomework();await window.fbLoadAttendance();await window.fbLoadFees();await window.fbLoadSubscription()}
+async function verifyOtp(){if($('otpInput').value!='1234'){alert('Wrong OTP');return}
+try{let phone=normalizePhone($('signupPhone').value);
+await window.fbSignup(phone+'@myschoolgh.app',$('signupPassword').value);
+await loadAll();userRole='Parent';
+$('login').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');page('home')}
+catch(e){alert('Sign up failed: '+e.message)}}
+function pickupData(){try{return JSON.parse(localStorage.getItem('pickupRequest'))||{name:'Uncle Kojo',child:'Ama Mensah',status:'Waiting'}}catch(e){return{name:'Uncle Kojo',child:'Ama Mensah',status:'Waiting'}}}
+function sendPickup(){localStorage.setItem('pickupRequest',JSON.stringify({name:$('visitorName').value,child:$('pickupChild').value,status:'Waiting'}));alert('📸 Sent');page('gate')}
+function decidePickup(d){let data=pickupData();data.status=d;localStorage.setItem('pickupRequest',JSON.stringify(data));alert(d);page('home')}
+function pickupPage(){let d=pickupData(),s=schoolSettings(),photo=localStorage.getItem('visitorPhoto');
+return head('⚠️ Pickup Request',s.name)+`<div class="wrap"><div class="alertCard"><h2 style="text-align:center">Do you know this person?</h2>
+<div class="visitorPhoto">${photo?`<img src="${photo}">`:'👨🏾'}</div>
+<div class="row"><span>Name</span><b>${d.name}</b></div><div class="row"><span>Picking</span><b>${d.child}</b></div>
+<button class="greenBtn" onclick="decidePickup('Allowed')">✅ ALLOW</button>
+<button class="denyBtn" onclick="decidePickup('Denied')">🚫 DENY</button>
+<div class="btnRow"><a class="officeBtn" href="tel:${telLink(s.office)}">📞 Office</a>
+<a class="gateBtn" href="tel:${telLink(s.gate)}">🛡️ Gate</a></div></div></div>`}
+function gatePage(){let d=pickupData();
+return head('📸 Gate Pickup','Teacher')+`<div class="wrap"><div class="card">
+${uploadBox('Take Visitor Photo','visitorPhoto','👨🏾')}
+<select id="pickupChild">${studentNames().map(s=>`<option>${s}</option>`).join('')}</select>
+<input id="visitorName" value="Uncle Kojo">
+<button class="yellow" onclick="sendPickup()">📩 Send to Parent</button></div>
+<div class="card"><div class="row"><span>${d.name} for ${d.child}</span><b>${d.status}</b></div></div></div>`}
+function defaultPayments(){return[{amt:350,net:'MTN MoMo',ref:'TXN882910'},{amt:150,net:'MTN MoMo',ref:'TXN882455'},{amt:50,net:'MTN MoMo',ref:'TXN771209'}]}
+function getPaid(){return window.cloudFees?window.cloudFees.paid:550}
+function payments(){return window.cloudFees?window.cloudFees.payments:defaultPayments()}
+function owed(){return Math.max(0,TOTAL-getPaid())}
+async function resetDemoFees(){try{await window.fbSaveFees(550,defaultPayments());alert('🔄 Reset');page('fees')}catch(e){alert('Reset failed: '+e.message)}}
+function setRole(b,r){userRole=r;document.querySelectorAll('.roleBtn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+async function login(){try{let id=$('loginEmail').value.trim();
+if(!id.includes('@'))id=normalizePhone(id)+'@myschoolgh.app';
+await window.fbLogin(id,$('loginPassword').value);await loadAll();
+if(userRole=='Admin'){currentSchool=await window.fbFindSchoolByAdmin(id);
+if(currentSchool)teacherRequests=await window.fbLoadTeacherRequests(currentSchool.id)}
+if(userRole=='Teacher'||userRole=='Driver'){teacherProfile=await window.fbFindTeacherByEmail(id);
+if(teacherProfile&&teacherProfile.status!='Approved'){alert('⏳ Waiting for Admin approval at '+teacherProfile.schoolName);return}
+if(teacherProfile)currentSchool={id:teacherProfile.schoolId,name:teacherProfile.schoolName}}
+$('login').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');page('home')}
+catch(e){alert('Login failed: '+e.message)}}
+function previewPhoto(i,k){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{localStorage.setItem(k,e.target.result);$('photoPreview').innerHTML=`<img src="${e.target.result}">`};r.readAsDataURL(f)}
+function uploadBox(l,k,e){let s=localStorage.getItem(k);return `<div class="upload"><div class="avatar" id="photoPreview">${s?`<img src="${s}">`:e}</div>
+<label class="main" style="display:block;padding:13px;border-radius:14px">📷 ${l}<input type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(this,'${k}')"></label></div>`}
+function profileInfo(){return{Parent:['Mrs. Efua Mensah','👩🏾'],Teacher:[teacherProfile?teacherProfile.name:'Mr. Ofori','👨🏾‍🏫'],Admin:['School Admin','👩🏾‍💼'],Driver:[teacherProfile?teacherProfile.name:'Mr. Kwame Asante','👨🏾'],Super:['Super Admin','👑']}[userRole]}
+function head(t,s){return `<div class="head"><div class="top"><div><b>🛡️ MySchool GH</b><br><small>${userRole}</small></div>
+<div style="display:flex;gap:8px"><div class="bell" onclick="page('notifications')">🔔<span class="dot">3</span></div>
+<div class="bell" onclick="page('profile')">${profileInfo()[1]}</div></div></div><h1>${t}</h1><p>${s}</p></div>`}
+function notificationsPage(){return head('Notifications','Alerts')+`<div class="wrap"><div class="card">
+<div class="notif unread" onclick="page('homework')"><div class="notifIcon" style="background:#fff7e5">📚</div><b>Homework</b></div>
+<div class="notif unread" onclick="page('results')"><div class="notifIcon" style="background:#eaf4ff">📊</div><b>Results</b></div></div></div>`}
+function profilePage(){let info=profileInfo(),photo=localStorage.getItem('profilePhoto');
+return head('My Profile',userRole)+`<div class="wrap"><div class="card" style="text-align:center">
+<div class="avatar large">${photo?`<img src="${photo}">`:info[1]}</div><h2>${info[0]}</h2>
+${teacherProfile?`<p>${teacherProfile.schoolName}<br>
+${teacherProfile.type=='Driver'?`Bus: ${teacherProfile.bus||'-'} • Route: ${teacherProfile.route||'-'}`:
+`Class Teacher: ${teacherProfile.classTeacher||'None'}<br>Extra: ${(teacherProfile.subjects||[]).map(x=>x.subject+' - '+x.cls).join(', ')||'None'}`}</p>`:''}</div>
+${uploadBox('Upload Photo','profilePhoto',info[1])}
+<button class="outlineBtn" onclick="installApp()">📲 Install App</button>
+<button class="redBtn" onclick="location.reload()">🚪 Logout</button></div>`}
+function child(){let p=localStorage.getItem('studentPhoto');return `<div class="card child"><div class="avatar">${p?`<img src="${p}">`:'AM'}</div>
+<div><b>Ama Mensah</b> <span class="pill">Class 4</span><br><small>🚌 Bus 2</small></div></div>`}
+function nav(){let items=userRole=='Super'?[['home','👑','Dashboard'],['more','👥','Schools'],['fees','👛','Payments'],['settings','⚙️','Settings']]
+:userRole=='Driver'?[['home','🚌','Trip'],['bus','📍','Map'],['arrived','🏁','At Stop'],['more','👥','Students']]
+:userRole=='Teacher'?[['home','📋','Attendance'],['gate','📸','Gate'],['results','📊','Results'],['more','📚','Homework']]
+:userRole=='Admin'?[['home','📋','Dashboard'],['students','🎒','Students'],['teachers','👨‍🏫','Teachers'],['subscription','👑','Subscription']]
+:[['home','🏠','Home'],['homework','📚','Homework'],['results','📊','Results'],['bus','🚌','Bus']];
+$('nav').innerHTML=items.map(i=>`<button class="${cur==i[0]?'on':''}" onclick="page('${i[0]}')">${i[1]}<br>${i[2]}</button>`).join('')}
+function mark(b,s){b.parentElement.querySelectorAll('button').forEach(x=>x.className='');b.className=s.toLowerCase()+'Btn'}
+function feesPage(){return head('Fees','Term 2')+`<div class="wrap">${child()}
+<div class="blue"><div class="cols"><div><div class="big">GH₵${TOTAL}</div>Total</div>
+<div><div class="big">GH₵${getPaid()}</div>Paid</div><div><div class="big">GH₵${owed()}</div>Owed</div></div>
+<div class="bar"><i style="width:${getPaid()/TOTAL*100}%"></i></div></div>
+<div class="card"><h3>Payment History</h3>
+${payments().map(p=>`<div class="row"><span><b>${p.net}</b><br><small>${p.ref}</small></span><span class="green">GH₵${p.amt} ✓</span></div>`).join('')}</div>
+${owed()>0?`<button class="yellow" onclick="page('pay')">MoMo Pay GH₵${owed()}</button>`:'<div class="card"><b class="green">🎉 Paid in Full</b></div>'}
+<button class="outlineBtn" onclick="resetDemoFees()">🔄 Reset Demo Fees</button></div>`}
+function startPay(){payAmount=+$('amt').value;if(payAmount<=0||payAmount>owed()){alert('Enter up to GH₵'+owed());return}
+$('pinBox').classList.remove('hide');$('pinTitle').innerText='Approve GH₵'+payAmount}
+async function confirmPay(){if($('pin').value.length<4){alert('Enter PIN');return}
+let list=payments().slice();list.unshift({amt:payAmount,net:'MTN MoMo',ref:'TXN'+Math.floor(100000+Math.random()*900000)});
+try{await window.fbSaveFees(getPaid()+payAmount,list);alert('✅ Paid');page('fees')}catch(e){alert('Save failed: '+e.message)}}
+function payPage(){return head('Pay Fees','MoMo')+`<div class="wrap"><div class="blue"><div class="big">GH₵${owed()} Owed</div></div>
+<div class="card"><div class="network"><div class="netLogo" style="background:#ffc107">MTN</div><b>MTN MoMo</b></div>
+<label>Amount</label><input id="amt" type="number" value="${owed()}">
+<button class="yellow" onclick="startPay()">Pay</button></div>
+<div class="card hide" id="pinBox"><h3 id="pinTitle">PIN</h3>
+<input id="pin" type="password" maxlength="4" placeholder="PIN">
+<button class="greenBtn" onclick="confirmPay()">Approve ✅</button></div></div>`}
+function busPage(mode){return head('Live Bus',teacherProfile&&teacherProfile.bus?teacherProfile.bus:'Bus 2')+`<div class="wrap"><div class="blue"><span class="live">● LIVE</span>
+<div class="big" id="eta">12 mins</div></div><div class="map"><div class="route"></div>
+<span class="place" style="left:6%;top:78%">🏫 School</span><span class="place" style="left:72%;top:16%">🏠 KNUST</span>
+<div id="busPin" style="left:58%;top:42%">🚌</div></div>
+<div class="card"><b>${teacherProfile?teacherProfile.name:'Mr. Kwame Asante'}</b><div class="btnRow">
+<a class="callBtn" href="tel:+233244123456">📞 Call Driver</a>
+<a class="waBtn" href="https://wa.me/233244123456" target="_blank">💬 WhatsApp</a></div></div>
+${mode=='driver'?`<button class="greenBtn" onclick="page('arrived')">📍 Arrived</button>`:''}</div>`}
+function startBus(){busStep=0;let pts=[[58,42,12],[64,36,10],[70,31,8]];
+busTimer=setInterval(()=>{let b=$('busPin');if(!b){clearInterval(busTimer);return}busStep=(busStep+1)%3;
+b.style.left=pts[busStep][0]+'%';b.style.top=pts[busStep][1]+'%';$('eta').innerText=pts[busStep][2]+' mins'},2500)}
+function driverStudentsPage(){return head((teacherProfile&&teacherProfile.bus)||'Bus 2',studentsData().length+' students')+`<div class="wrap"><div class="card">
+${studentsData().map(s=>`<div class="row"><div class="avatar small">${s.name[0]}</div>
+<div style="flex:1"><b>${s.name}</b><br><small>${s.parent}</small></div>
+<a href="tel:${telLink(s.phone)}" style="text-decoration:none;font-size:24px">📞</a></div>`).join('')}</div></div>`}
+function addSchool(){let list=schoolsData();if(!$('newSchoolName').value){alert('Enter name');return}
+list.unshift({name:$('newSchoolName').value,location:$('newSchoolLocation').value,students:+$('newSchoolStudents').value||0,status:'Trial'});
+localStorage.setItem('schoolsData',JSON.stringify(list));alert('🏫 Added');page('more')}
+function page(p){cur=p;nav();window.scrollTo(0,0);clearInterval(busTimer);let c=$('content');
+if((userRole=='Teacher'||userRole=='Admin')&&subLocked()&&p!='subscription'&&p!='profile'){
+c.innerHTML=head('🔒 Locked','Subscription expired')+`<div class="wrap"><div class="card" style="text-align:center">
+<div style="font-size:60px">🔒</div><button class="yellow" onclick="page('subscription')">Pay Subscription</button></div></div>`;return}
+if(p=='students'){c.innerHTML=studentsPage();return}
+if(p=='teachers'){c.innerHTML=teachersPage();return}
+if(p=='drivers'){c.innerHTML=driversPage();return}
+if(p=='subscription'){c.innerHTML=subscriptionPage();return}
+if(p=='notifications'){c.innerHTML=notificationsPage();return}
+if(p=='profile'){c.innerHTML=profilePage();return}
+if(p=='settings'&&userRole!='Super'){c.innerHTML=settingsPage();return}
+if(p=='pickup'){c.innerHTML=pickupPage();return}
+if(p=='gate'){c.innerHTML=gatePage();return}
+if(p=='homework'){c.innerHTML=parentHomeworkPage();return}
+if(p=='monitor'){let d=pickupData();c.innerHTML=head('Pickup Monitor','Admin')+`<div class="wrap"><div class="card"><div class="row"><span>${d.name} for ${d.child}</span><b>${d.status}</b></div></div></div>`;return}
+if(p=='arrived'){c.innerHTML=head('Arrived','KNUST Gate')+`<div class="wrap"><div class="card"><b>Ama Mensah</b><div class="btnRow"><a class="callBtn" href="tel:+233244123456">📞 Call Parent</a><button class="notifyBtn" onclick="alert('🔔 Notified')">Notify</button></div></div></div>`;return}
+if(p=='bus'){c.innerHTML=busPage(userRole=='Driver'?'driver':'parent');startBus();return}
+if(p=='pay'){c.innerHTML=payPage();return}
+if(userRole=='Driver'){if(p=='more'){c.innerHTML=driverStudentsPage();return}
+c.innerHTML=head((teacherProfile&&teacherProfile.bus)||'Bus 2',teacherProfile?(teacherProfile.route||'')+' • '+teacherProfile.schoolName:'Ejisu')+`<div class="wrap"><div class="blue"><div class="big">${studentsData().length} Students</div></div>
+<button class="greenBtn" onclick="page('bus')">✅ ALL BOARDED</button>
+<button class="main" onclick="page('more')">👥 Students</button></div>`;return}
+if(userRole=='Super'){let s=subData();
+if(p=='settings'){c.innerHTML=head('Owner Settings','Super')+`<div class="wrap"><div class="card">
+<label>Your MoMo Number</label><input id="ownerMomo" value="${s.momo}">
+<label>School Students</label><input id="subStudents" type="number" value="${s.students}">
+<p>Price: <b>GH₵${subPrice(s.students)}/month</b></p>
+<button class="main" onclick="saveSubMomo()">Save ✅</button>
+<button class="outlineBtn" onclick="resetTrial()">🎁 Reset Trial</button></div></div>`;return}
+if(p=='add'){c.innerHTML=head('Add School','')+`<div class="wrap"><div class="card">
+<input id="newSchoolName" placeholder="School Name"><input id="newSchoolLocation" placeholder="Location">
+<input id="newSchoolStudents" type="number" placeholder="Students">
+<button class="main" onclick="addSchool()">Add School ✅</button></div></div>`;return}
+if(p=='more'||p=='fees'){let list=schoolsData();
+c.innerHTML=head('Schools',list.length+'')+`<div class="wrap"><div class="card">
+${list.map(x=>`<div class="row"><span><b>${x.name}</b><br><small>${x.location} • ${x.students} • GH₵${subPrice(x.students)}/month</small></span><span class="badge">${x.status}</span></div>`).join('')}</div>
+<button class="main" onclick="page('add')">➕ Add School</button></div>`;return}
+c.innerHTML=head('Super Admin','')+`<div class="wrap">
+<div class="alertCard"><b>${s.school}</b><br>${subLabel()}<br><small>Status: ${s.status}${s.paymentRef?' • Ref: '+s.paymentRef:''}</small>
+${s.paymentRef?`<button class="greenBtn" onclick="activateSub()">✅ Approve + Activate</button>`:''}</div>
+<div class="grid"><div class="stat" onclick="page('more')"><div class="big">${schoolsData().length}</div>Schools</div>
+<div class="stat"><div class="big">GH₵${subPrice(s.students)}</div>Per Month</div></div>
+<button class="main" onclick="page('add')">➕ Add School</button>
+<button class="main" onclick="page('settings')">⚙️ Your MoMo Number</button></div>`;return}
+if(userRole=='Admin'){
+if(p=='fees'){c.innerHTML=head('Fees','Admin')+`<div class="wrap"><div class="blue"><small>Ama Mensah Paid</small><div class="big">GH₵${getPaid()}</div><p>Owed GH₵${owed()}</p></div>
+<div class="card">${payments().map(x=>`<div class="row"><span>${x.net}<br><small>${x.ref}</small></span><b class="green">GH₵${x.amt}</b></div>`).join('')}</div></div>`;return}
+let d=pickupData(),pending=teacherRequests.filter(t=>t.status=='Pending').length;
+c.innerHTML=head('Admin Dashboard',currentSchool?currentSchool.name:schoolSettings().name)+`<div class="wrap">
+<div class="card"><b>👨‍🏫 Teacher Code: ${currentSchool?currentSchool.teacherCode:'Sign up as Admin'}</b><br>
+<b>🚌 Driver Code: ${currentSchool?(currentSchool.driverCode||'Old school'):'-'}</b></div>
+<div class="alertCard" onclick="page('subscription')"><b>${subLabel()} • Then GH₵${subPrice(subData().students)}/month</b><br><small>Tap to pay ></small></div>
+<div class="grid"><div class="stat" onclick="page('students')"><div class="big">${studentsData().length}</div>Students in app</div>
+<div class="stat" onclick="page('teachers')"><div class="big">${pending}</div>Pending Requests</div></div>
+<div class="alertCard" onclick="page('monitor')"><b>👀 Pickup Monitor</b><br><small>${d.name} • ${d.status}</small></div>
+<button class="main" onclick="page('teachers')">👨‍🏫 Teachers / Approve</button>
+<button class="main" onclick="page('drivers')">🚌 Drivers / Approve</button>
+<button class="main" onclick="page('students')">🎒 Students / Add Student</button>
+<button class="main" onclick="page('fees')">💰 Fees</button>
+<button class="main" onclick="page('settings')">⚙️ Settings</button></div>`;return}
+if(userRole=='Teacher'){
+if(p=='results'){c.innerHTML=teacherResultsPage();return}
+if(p=='more'){c.innerHTML=teacherHomeworkPage();return}
+let d=pickupData(),att=attendanceData();
+c.innerHTML=head(myClass(),teacherProfile?teacherProfile.name+' • '+teacherProfile.schoolName:'Mr. Ofori')+`<div class="wrap">
+<div class="card"><b>${subLabel()}</b>
+${teacherProfile?`<br><small>Class Teacher: ${teacherProfile.classTeacher||'None'} • Extra: ${(teacherProfile.subjects||[]).map(x=>x.subject+' - '+x.cls).join(', ')||'None'}</small>`:''}</div>
+<div class="alertCard" onclick="page('gate')"><b>📸 Gate Pickup</b><br><small>${d.name} • ${d.status}</small></div>
+<div class="grid"><div class="stat" onclick="page('results')"><div class="big">📊</div>Results</div>
+<div class="stat" onclick="page('more')"><div class="big">📚</div>Homework</div></div>
+<div class="card"><h3>Attendance Today - ${myClass()}</h3>
+${studentNames().map(name=>`<div class="row attRow" data-name="${name}"><b>${name}</b><div class="att">
+${['Present','Absent','Late'].map(x=>`<button data-s="${x}" class="${(att[name]||'Present')==x?x.toLowerCase()+'Btn':''}" onclick="mark(this,'${x}')">${x}</button>`).join(' ')}</div></div>`).join('')}</div>
+<button class="main" onclick="saveAttendance()">Save Attendance ✅</button></div>`;return}
+if(p=='fees'){c.innerHTML=feesPage();return}
+if(p=='results'){c.innerHTML=parentResultsPage();return}
+let d=pickupData(),hw=homeworkData()[0],att=attendanceData()['Ama Mensah']||'Not marked';
+let attIcon=att=='Present'?'✅':att=='Absent'?'🚫':att=='Late'?'⏰':'❓';
+c.innerHTML=head('','')+`<div class="wrap"><p><b>Good morning, 👋 Mrs. Efua Mensah</b></p>${child()}
+<div class="card"><b>${attIcon} Attendance Today: ${att}</b></div>
+<div class="alertCard" onclick="page('pickup')"><b>⚠️ Pickup Request</b><br><small>${d.name} wants to pick ${d.child}</small></div>
+<div class="card" onclick="page('homework')"><b>📚 Homework</b><br><small>${hw?hw.subject+': '+hw.title:'No homework yet'}</small></div>
+<div class="blue"><small>Fees Owed</small><div class="row" style="border:0"><span class="big">GH₵${owed()}</span>
+<button class="yellow" style="width:auto" onclick="page('fees')">Fees</button></div></div>
+<div class="quick"><div onclick="page('homework')"><span>📚</span>Homework</div>
+<div onclick="page('results')"><span>📊</span>Results</div><div onclick="page('bus')"><span>🚌</span>Bus</div>
+<div onclick="page('fees')"><span>🧾</span>Fees</div></div></div>`;
+}
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,serverTimestamp,collection,addDoc,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAUW_rh8i0ooozMA0r3ytT3OOLcxq4TKGk",authDomain:"my-school-gh.firebaseapp.com",projectId:"my-school-gh",storageBucket:"my-school-gh.firebasestorage.app",messagingSenderId:"55882318848",appId:"1:55882318848:web:4a547059980b98ac1544e5"});
+const auth=getAuth(app),db=getFirestore(app);
+window.cloudResults={};window.cloudHomework=[];window.cloudAttendance={};window.cloudFees=null;window.cloudSubscription=null;window.cloudStudents=null;
+window.fbLogin=(email,password)=>signInWithEmailAndPassword(auth,email,password);
+window.fbSignup=(email,password)=>createUserWithEmailAndPassword(auth,email,password);
+window.fbCreateSchool=async(data)=>{let r=await addDoc(collection(db,'schools'),{...data,createdAt:serverTimestamp()});return r.id};
+window.fbFindSchoolByCode=async(code)=>{let q=query(collection(db,'schools'),where('teacherCode','==',code));
+let s=await getDocs(q);return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbFindSchoolByDriverCode=async(code)=>{let q=query(collection(db,'schools'),where('driverCode','==',code));
+let s=await getDocs(q);return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbFindSchoolByAdmin=async(email)=>{let q=query(collection(db,'schools'),where('adminEmail','==',email));
+let s=await getDocs(q);return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbSaveTeacherRequest=async(data)=>{await addDoc(collection(db,'teacherRequests'),{...data,status:'Pending',createdAt:serverTimestamp()})};
+window.fbLoadTeacherRequests=async(schoolId)=>{let q=query(collection(db,'teacherRequests'),where('schoolId','==',schoolId));
+let s=await getDocs(q);return s.docs.map(d=>({id:d.id,...d.data()}))};
+window.fbFindTeacherByEmail=async(email)=>{let q=query(collection(db,'teacherRequests'),where('email','==',email));
+let s=await getDocs(q);return s.empty?null:{id:s.docs[0].id,...s.docs[0].data()}};
+window.fbUpdateTeacher=async(id,data)=>{await updateDoc(doc(db,'teacherRequests',id),data)};
+window.fbLoadStudents=async()=>{let s=await getDoc(doc(db,'students','BrightFuture'));window.cloudStudents=s.exists()?(s.data().items||null):null};
+window.fbSaveStudents=async(items)=>{window.cloudStudents=items;
+await setDoc(doc(db,'students','BrightFuture'),{school:'Bright Future School',items,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadResults=async()=>{let s=await getDoc(doc(db,'results','Class4B_Term2'));window.cloudResults=s.exists()?(s.data().subjects||{}):{}};
+window.fbSaveSubject=async(subject,scores,status)=>{window.cloudResults[subject]={scores,status};
+await setDoc(doc(db,'results','Class4B_Term2'),{class:'Class 4',term:'Term 2',subjects:window.cloudResults,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadHomework=async()=>{let s=await getDoc(doc(db,'homework','Class4B'));window.cloudHomework=s.exists()?(s.data().items||[]):[]};
+window.fbSaveHomework=async(items)=>{window.cloudHomework=items;
+await setDoc(doc(db,'homework','Class4B'),{class:'Class 4',items,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadAttendance=async()=>{let s=await getDoc(doc(db,'attendance','Class4B_Today'));window.cloudAttendance=s.exists()?(s.data().students||{}):{}};
+window.fbSaveAttendance=async(students)=>{window.cloudAttendance=students;
+await setDoc(doc(db,'attendance','Class4B_Today'),{class:'Class 4',students,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadFees=async()=>{let s=await getDoc(doc(db,'fees','AmaMensah_Term2'));
+window.cloudFees=s.exists()?{paid:s.data().paid||0,payments:s.data().payments||[]}:null};
+window.fbSaveFees=async(paid,payments)=>{window.cloudFees={paid,payments};
+await setDoc(doc(db,'fees','AmaMensah_Term2'),{student:'Ama Mensah',term:'Term 2',total:1000,paid,payments,updatedAt:serverTimestamp()},{merge:true})};
+window.fbLoadSubscription=async()=>{let s=await getDoc(doc(db,'subscription','BrightFuture'));
+window.cloudSubscription=s.exists()?s.data():null};
+window.fbSaveSubscription=async(data)=>{window.cloudSubscription=data;
+await setDoc(doc(db,'subscription','BrightFuture'),{...data,updatedAt:serverTimestamp()},{merge:true})};
+</script></body></html>
