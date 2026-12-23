@@ -918,7 +918,7 @@ function addTwiButtons(){
 }
 setInterval(addTwiButtons, 2000);
 // TWI FLOATING BUTTON - ALWAYS SHOWS
-setTimeout(()=>{
+setInterval(()=>{
   if(document.getElementById('twiFloatBtn')) return;
   let b = document.createElement('button');
   b.id = 'twiFloatBtn';
@@ -931,7 +931,7 @@ setTimeout(()=>{
     window.speechSynthesis.speak(m);
   };
   document.body.appendChild(b);
-}, 1500);
+}, 2000);
 
 </script>
 </body></html>
