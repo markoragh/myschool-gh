@@ -688,6 +688,7 @@ page=function(p){let r=mkOldPage(p);setTimeout(function(){if(p=='students'){mkAd
 if(typeof addStudent!=='undefined'){let mkOldAdd=addStudent;addStudent=function(){mkCalc();return mkOldAdd()}}
 if(typeof bulkAddStudents!=='undefined'){let mkOldBulk=bulkAddStudents;bulkAddStudents=function(){if(mkIsTeacher()){let t=document.getElementById('bulkStudents');if(t)t.value=t.value.split('\n').filter(function(l){return l.trim()}).map(function(l){let p=l.split(',').map(function(x){return x.trim()});p[1]=teacherProfile.classTeacher;p[5]=mkFee(p[1],p[4]);return p.join(',')}).join('\n')}return mkOldBulk()}}
 if(typeof editStudent!=='undefined'){let mkOldEdit=editStudent;editStudent=async function(i){if(!mkIsTeacher())return mkOldEdit(i);let l=studentsData().slice(),s=l[i];let name=prompt('Student name',s.name);if(!name)return;s.name=name;s.parent=prompt('Parent',s.parent)||s.parent;s.phone=normalizePhone(prompt('Parent phone',s.phone)||s.phone);s.bus=prompt('Bus: No Bus, Bus 1, Bus 2 or Bus 3',s.bus)||s.bus;s.fees=mkFee(s.class,s.bus);try{await window.fbSaveStudents(l);alert('✅ Updated');location.reload()}catch(e){alert(e.message)}}}
+  setInterval(function(){if(document.getElementById('newStudentFees')){mkAdminFees();mkCalc()}},500);
 if(typeof deleteStudent!=='undefined'){let mkOldDelete=deleteStudent;deleteStudent=function(i){if(mkIsTeacher())return alert('Only Admin can delete students');return mkOldDelete(i)}}
 </script>
 </body></html>
