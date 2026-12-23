@@ -235,6 +235,7 @@ ${names.map((name,i)=>{let v=saved[name]||[0,0];return `<div class="scoreRow"><b
 <input id="exam${i}" type="number" value="${v[1]}" oninput="calcScore(${i})">
 <b id="total${i}">${v[0]+v[1]}</b><span class="grade" id="grade${i}">${gradeOf(v[0]+v[1])}</span></div>`}).join('')||'No students'}
 <button class="main" onclick="publishResults(false)">💾 Draft</button>
+<button onclick="let n=prompt('Student name?');let m=prompt('Total mark?');let s=prompt('Subject?');if(m)alert(autoComment(n||'Student',s||'Mathematics',m))" style="width:100%;padding:14px;margin-top:10px;background:#7c3aed;color:white;border:none;border-radius:12px;font-weight:bold;font-size:16px;">🤖 Auto Comment</button>
 <button class="greenBtn" onclick="publishResults(true)">📩 Publish</button></div></div>`}
 async function publishResults(pub){let names=studentsData().filter(s=>s.cls==myClass()).map(s=>s.name),scores={};
 names.forEach((n,i)=>scores[n]=[Math.min(30,+$('class'+i).value||0),Math.min(70,+$('exam'+i).value||0)]);
