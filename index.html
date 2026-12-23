@@ -885,5 +885,36 @@ function addCustomSubject(){
   });
 }
 setInterval(addCustomSubject, 2000);
+// ADD TWI BUTTON TO ANNOUNCEMENTS
+function addTwiButtons(){
+  // Find all announcement cards
+  let cards = document.querySelectorAll('.card, div');
+  cards.forEach(card=>{
+    // Only if it looks like an announcement and doesn't have button yet
+    if(card.innerText && card.innerText.includes('Announcement') && !card.querySelector('.twiBtn')){
+      // Don't add to big containers
+      if(card.children.length > 5) return;
+    }
+  });
+  // Simpler: Add a global Twi button to every announcement text
+  document.querySelectorAll('p, h3, h4').forEach(el=>{
+    if(el.innerText && el.innerText.length > 20 && el.innerText.length < 300){
+      // Check if parent already has button
+      if(el.parentElement && !el.parentElement.querySelector('.twiBtn')){
+        // Only for announcement area - we add button after each long text
+        // To avoid spam, we only do it on Announcements page
+        if(document.body.innerText.includes('Announcements')){
+          let btn = document.createElement('button');
+          btn.className = 'twiBtn outlineBtn';
+          btn.innerText = '🔊 Play in Twi';
+          btn.style.marginTop = '5px';
+          btn.onclick = ()=> speakTwi(el.innerText);
+          el.parentElement.appendChild(btn);
+        }
+      }
+    }
+  });
+}
+setInterval(addTwiButtons, 2000);
 </script>
 </body></html>
