@@ -690,5 +690,29 @@ if(typeof bulkAddStudents!=='undefined'){let mkOldBulk=bulkAddStudents;bulkAddSt
 if(typeof editStudent!=='undefined'){let mkOldEdit=editStudent;editStudent=async function(i){if(!mkIsTeacher())return mkOldEdit(i);let l=studentsData().slice(),s=l[i];let name=prompt('Student name',s.name);if(!name)return;s.name=name;s.parent=prompt('Parent',s.parent)||s.parent;s.phone=normalizePhone(prompt('Parent phone',s.phone)||s.phone);s.bus=prompt('Bus: No Bus, Bus 1, Bus 2 or Bus 3',s.bus)||s.bus;s.fees=mkFee(s.class,s.bus);try{await window.fbSaveStudents(l);alert('✅ Updated');location.reload()}catch(e){alert(e.message)}}}
   setInterval(function(){if(document.getElementById('newStudentFees')){mkAdminFees();mkCalc()}},500);
 if(typeof deleteStudent!=='undefined'){let mkOldDelete=deleteStudent;deleteStudent=function(i){if(mkIsTeacher())return alert('Only Admin can delete students');return mkOldDelete(i)}}
+let currentPhotoKey='';
+function openPhotoChoice(key){
+  currentPhotoKey=key;
+  let old=document.getElementById('photoChoicePopup');
+  if(old) old.remove();
+  let div=document.createElement('div');
+  div.id='photoChoicePopup';
+  div.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+  div.innerHTML=`<div style="background:#fff;width:100%;max-width:430px;border-radius:24px 24px 0 0;padding:20px"><h3 style="text-align:center">Choose Photo</h3><button class="greenBtn" onclick="pickPhoto('camera')">📷 Take Photo - Camera</button><button class="main" onclick="pickPhoto('gallery')">🖼️ Upload from Gallery</button><button class="redBtn" onclick="removePhoto()">🗑️ Remove Photo</button><button class="outlineBtn" onclick="document.getElementById('photoChoicePopup').remove()">Cancel</button></div>`;
+  document.body.appendChild(div);
+}
+function pickPhoto(type){
+  document.getElementById('photoChoicePopup').remove();
+  let input=document.getElementById('hiddenPhotoInput');
+  if(!input){input=document.createElement('input');input.id='hiddenPhotoInput';input.type='file';input.accept='image/*';input.style.display='none';input.onchange=function(){previewPhoto(this,currentPhotoKey);};document.body.appendChild(input);}
+  if(type==='camera'){input.setAttribute('capture','environment');}else{input.removeAttribute('capture');}
+  input.value='';input.click();
+}
+function removePhoto(){localStorage.removeItem(currentPhotoKey);document.getElementById('photoChoicePopup').remove();page('profile');}
+function uploadBox(l,k,e){
+  let s=localStorage.getItem(k);
+  return `<div class="upload"><div class="avatar" id="photoPreview">${s?`<img src="${s}">`:e}</div><button class="main" style="width:100%" onclick="openPhotoChoice('${k}')">📷 ${l}</button></div>`;
+}
+  
 </script>
 </body></html>
