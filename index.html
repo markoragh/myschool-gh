@@ -944,22 +944,51 @@ setInterval(()=>{
     speechSynthesis.speak(u);
   };
 
-  // DRAG
-  let drag=false,ox=0,oy=0;
+ // MOVABLE BUTTONS - ENGLISH TWI REFRESH
+setInterval(()=>{
+  // hide old refresh button
+  document.querySelectorAll('button').forEach(b=>{
+    if(b.innerText.includes('Refresh') && b.id!='refreshBtn'){
+      b.style.display='none';
+    }
+  });
+  if(document.getElementById('voiceBox')) return;
+  let box=document.createElement('div');
+  box.id='voiceBox';
+  box.style.cssText='position:fixed;bottom:90px;right:15px;z-index:9999;display:flex;flex-direction:column;gap:10px;touch-action:none';
+  box.innerHTML=`
+    <button id="engBtn" style="background:#1976d2;color:white;padding:14px 18px;border:none;border-radius:30px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3)">🔊 Play in English</button>
+    <button id="twiBtn" style="background:#ffcc00;color:black;padding:14px 18px;border:none;border-radius:30px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3)">🔊 Play in Twi</button>
+    <button id="refreshBtn" style="background:#2e7d32;color:white;padding:14px 18px;border:none;border-radius:30px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3)">↻ Refresh</button>
+    <div style="text-align:center;font-size:11px;background:white;border-radius:10px;padding:2px">↕ drag me</div>
+  `;
+  document.body.appendChild(box);
+  document.getElementById('engBtn').onclick=()=>{
+    speechSynthesis.cancel();
+    let t=document.body.innerText.split('Announcements')[1]||'No announcement';
+    let u=new SpeechSynthesisUtterance(t.slice(0,300));
+    u.lang='en-US'; u.rate=0.85; speechSynthesis.speak(u);
+  };
+  document.getElementById('twiBtn').onclick=()=>{
+    speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance('Maakye. Yesre mo, monhwe mo mma nsem.');
+    u.lang='ak-GH'; u.rate=0.65; speechSynthesis.speak(u);
+  };
+  document.getElementById('refreshBtn').onclick=()=>location.reload();
+  let drag=false,ox=0,oy=0,moved=false;
   box.addEventListener('touchstart',e=>{
-    drag=true;
+    drag=true; moved=false;
     let r=box.getBoundingClientRect();
     ox=e.touches[0].clientX-r.left;
     oy=e.touches[0].clientY-r.top;
   },{passive:true});
   document.addEventListener('touchmove',e=>{
-    if(!drag) return;
+    if(!drag) return; moved=true;
     box.style.left=(e.touches[0].clientX-ox)+'px';
     box.style.top=(e.touches[0].clientY-oy)+'px';
     box.style.right='auto'; box.style.bottom='auto';
   },{passive:true});
   document.addEventListener('touchend',()=>drag=false);
 },2000);
-
 </script>
 </body></html>
