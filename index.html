@@ -241,14 +241,24 @@ async function publishResults(pub){let names=studentsData().filter(s=>s.cls==myC
 names.forEach((n,i)=>scores[n]=[Math.min(30,+$('class'+i).value||0),Math.min(70,+$('exam'+i).value||0)]);
 try{await window.fbSaveSubject(myClass(),resultSubjectSel,scores,pub?'published':'draft');alert('✅');page('results')}catch(e){alert(e.message)}}
 function parentResultsPage(){let cloud=window.cloudResults||{},name=myChild().name;
-let subjects=SUBJECTS.filter(s=>cloud[s]&&cloud[s].status=='published'&&cloud[s].scores[name])
-.map(s=>[s,cloud[s].scores[name][0]+cloud[s].scores[name][1]]);
-if(!subjects.length)return head('Results',myChild().cls)+`<div class="wrap">${childTabs()}${child()}<div class="card">📊 Not published</div></div>`;
+let pubSubjects=SUBJECTS.filter(s=>cloud[s]&&cloud[s].status=='published'&&cloud[s].scores&&cloud[s].scores[name]);
+let subjects=pubSubjects.map(s=>[s,cloud[s].scores[name][0]+cloud[s].scores[name][1]]);
+if(!subjects.length)return head('Results',myChild().cls)+'<div class="wrap">'+childTabs()+child()+'<div class="card">🔒 Not published yet</div></div>';
+let ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][Math.min(n%10,4)]||'th');
+let rankOf=(obj,me)=>1+Object.values(obj).filter(v=>v>obj[me]).length;
+let totals={};
+pubSubjects.forEach(s=>{Object.keys(cloud[s].scores).forEach(n=>{totals[n]=(totals[n]||0)+cloud[s].scores[n][0]+cloud[s].scores[n][1];});});
+let myTotal=totals[name]||0;
+let myPos=rankOf(totals,name);
+let classSize=Object.keys(totals).length;
 let avg=Math.round(subjects.reduce((a,s)=>a+s[1],0)/subjects.length);
-return head('Report Card',myChild().cls)+`<div class="wrap">${childTabs()}${child()}
-<div class="blue"><div class="big">${avg}% ${gradeOf(avg)}</div></div>
-<div class="card">${subjects.map(s=>`<div class="subj"><b>${s[0]}</b><div class="bar"><i style="width:${s[1]}%;background:#0877e8"></i></div><b>${s[1]}</b><span class="grade">${gradeOf(s[1])}</span></div>`).join('')}</div>
-<button class="main" onclick="window.print()">🖨️ Print / Save Report</button></div>`}
+let subjectPos=s=>{let t={};Object.keys(cloud[s].scores).forEach(n=>{t[n]=cloud[s].scores[n][0]+cloud[s].scores[n][1];});return ord(rankOf(t,name))+' of '+Object.keys(t).length;};
+return head('Report Card',myChild().cls)+'<div class="wrap">'+childTabs()+child()+
+'<div class="blue"><div class="big">'+avg+'% '+gradeOf(avg)+'</div>'+
+'<div style="font-size:20px;font-weight:bold">🏆 Position: '+ord(myPos)+' out of '+classSize+'</div>'+
+'<div>Total Score: '+myTotal+' / '+(subjects.length*100)+'</div></div>'+
+'<div class="card">'+subjects.map(s=>'<div class="subj"><b>'+s[0]+'</b><div class="bar"><i style="width:'+s[1]+'%;background:#0877e8"></i></div><b>'+s[1]+'% '+gradeOf(s[1])+'</b><div>Position: '+subjectPos(s[0])+'</div></div>').join('')+'</div>'+
+'<button class="main" onclick="window.print()">🖨️ Print / Save Report</button></div>';}
 function teacherHomeworkPage(){return head('Homework',myClass())+`<div class="wrap"><div class="card">${classSelector()}
 <select id="hwSubject">${mySubjects().map(s=>`<option>${s}</option>`).join('')}</select>
 <input id="hwTitle" placeholder="Title"><textarea id="hwInstructions" placeholder="Instructions"></textarea>
